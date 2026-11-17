@@ -170,7 +170,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sp-04',
       title: '肝脏春旺论',
-      meta: '四段　四百零六字',
+      meta: '四段　四百〇六字',
       lead:
         '**这是春卷的核心，也是全笺写法最典型的一篇：把一脏写成一个人。**' +
         '**肝有卦（震）、有色（青）、有象（青龙、悬匏）、有三神（爽灵、胎光、幽精）、有宫（目）、有府（胆）、有液（泪）、有音（角）、有味（酸）、有臭（臊）。**' +
@@ -265,7 +265,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sp-05',
       title: '相肝病、修养肝与六气治肝',
-      meta: '三段　三百三十六字',
+      meta: '三段　三百三十八字',
       lead:
         '**三节连读：第一节是「看」（相病），第二节是「存」（修养），第三节是「吐」（六气）。**' +
         '**三节恰好构成一套完整的自我诊查与调理流程，而高濂把它的火候写得很保守**：' +
@@ -542,7 +542,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sp-09',
       title: '太上肘后玉经八方与摄生图方',
-      meta: '四段　五百二十字',
+      meta: '四段　五百二十一字',
       lead:
         '**这一节的来历写得像神话：巢居士事奉东海青童君二十年，才得口授八方，「使八节制服，以应八卦」。**' +
         '**春卷所收两方，一方属艮（东北），一方属震（正东）——正是春、正是冬春之交。**' +
@@ -622,7 +622,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sp-10',
       title: '正月事宜',
-      meta: '三段　五百二十八字',
+      meta: '三段　五百二十九字',
       lead:
         '**「事宜」是这一笺最有生活气的部分：一半是节令推步，一半是过年。**' +
         '**正月的重头戏全在元日：桃符、屠苏酒、五辛盘、苍朮汤、五香汤浴——六件事，几乎把今天还剩下的年俗都列了。**' +
@@ -1526,7 +1526,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sm-03',
       title: '相心脏病法与修养心脏法',
-      meta: '三段　三百零三字',
+      meta: '三段　三百〇三字',
       lead:
         '**「相心」一段里有一条判断极准：「心热者，色赤而脉溢，口中生疮，腐烂作臭。」**' +
         '**口舌生疮、口气腐臭、面赤脉数——今天看，这更像口腔感染或某些全身病的表现，不只「心热」。**' +
@@ -1592,7 +1592,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sm-04',
       title: '黄帝夏季奇方与心脏导引法',
-      meta: '三段　三百零九字',
+      meta: '三段　三百〇九字',
       lead:
         '**冬吃「茯苓丸」、春吃「十八味」、夏吃「补肾茯苓丸」——三部奇方都托名黄帝问、歧伯答。**' +
         '**夏方名为「补肾」，与「夏季心旺肾衰」一句正相呼应：夏天补的不是心，是那个被火烤着的肾。**' +
@@ -1865,7 +1865,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sm-08',
       title: '太上肘后玉经八方〔夏卷两方〕',
-      meta: '三段　三百七十字',
+      meta: '三段　三百七十四字',
       lead:
         '**春卷取了《玉经八方》里属艮、属震的两方，夏卷取属巽、属离的两方。**' +
         '**巽是东南，离是正南；一方用辰砂，一方用麋角。**' +
@@ -2854,7 +2854,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sm-17',
       title: '夏时逸事',
-      meta: '三段　一千七百五十三字',
+      meta: '三段　一千八百三十三字',
       lead:
         '**「逸事」是本书最有意思的一体：不说道理，只记故事。**' +
         '**四十条，一条一事，最短的只有一句——「陶潜于夏日，高卧北窗之下，清风飒至，自谓羲皇上人」。**' +
@@ -2992,7 +2992,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sm-18',
       title: '高子夏时幽赏〔十二条〕',
-      meta: '四段　一千四百五十六字',
+      meta: '四段　一千四百七十八字',
       lead:
         '**春卷有「春时幽赏」十二条，夏卷也有十二条——这是高濂自己写的一组小品，全书最见性情的地方。**' +
         '**十二条分别是：苏堤看新绿、东郊玩蚕山、三生石谈月、飞来洞避暑、压堤桥夜宿、湖心亭采莼、湖晴观水面流虹、山晚听轻雷断雨、乘露剖莲雪藕、空亭坐月鸣琴、观湖上风雨欲来、步山径野花幽鸟。**' +
@@ -3601,7 +3601,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sq-08',
       title: '太上肘后玉经八方〔秋卷两方〕',
-      meta: '二段　二百三十一字',
+      meta: '二段　二百三十五字',
       lead:
         '**秋卷的玉经八方，只有两方：坤象的「风后四扇散」、兑象的「夏姬杏金丹」。**' +
         '**八方按八卦分配四时：春卷取震、巽，夏卷取离、巽，秋卷取坤、兑——**' +
@@ -3815,7 +3815,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sq-11',
       title: '八月事宜',
-      meta: '三段　五百零五字',
+      meta: '三段　五百〇五字',
       lead:
         '**八月的主角是「露」。**' +
         '**初一作五明囊取百草头露洗眼；《述仙记》取柏树下露拭目；《田家五行》用磁器收百草头露磨浓墨，头痛点太阳穴、劳瘵点膏肓，叫「天灸」。**' +
@@ -4234,7 +4234,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sq-16',
       title: '高子秋时幽赏〔十二条〕',
-      meta: '四段　一千九百二十八字',
+      meta: '四段　一千九百五十二字',
       lead:
         '**春、夏、秋三卷的末章，都是高濂自己的「幽赏十二条」；冬卷也当有。**' +
         '**秋的十二条：西泠桥畔醉红树、宝石山下看塔灯、满家巷赏桂花、三塔基听落雁、胜果寺月岩望月、水乐洞雨后听泉、资岩山下看石笋、北高峰顶观海云、策杖林园访菊、乘舟风雨听芦、保俶塔顶观海日、六和塔夜玩风潮。**' +
@@ -4655,7 +4655,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sd-05',
       title: '黄帝制护命茯苓丸〔冬卷〕',
-      meta: '一段　二百零二字',
+      meta: '一段　二百〇二字',
       lead:
         '**这是本书第三次出现「护命茯苓丸」——秋卷有一张，冬卷又有一张，两方不同而名同。**' +
         '**秋卷十七味，治「肾虚冷」；冬卷十五味，治「男子五劳七伤」，且多出巴戟、兔丝子、柏子仁三味。**' +
@@ -4829,7 +4829,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sd-07',
       title: '冬三月合用药方',
-      meta: '三段　二百零七字',
+      meta: '三段　二百〇七字',
       lead:
         '**冬卷三方，主治出奇地一致：便秘。**' +
         '**陈橘丸「治大肠风燥气秘」，牵牛丸「治大肠秘结、热毒生疮」，解老人热秘方更是直说「热秘」。**' +
@@ -4892,7 +4892,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sd-08',
       title: '太上肘后玉经八方〔冬卷两方〕',
-      meta: '二段　一百七十九字',
+      meta: '二段　一百八十三字',
       lead:
         '**冬卷取乾、坎两卦：乾为西北，坎为正北——正是冬的方位。**' +
         '**「天地父母七精散」七味，每一味都注明它是「某精」：竹实为日精、地肤子为太阳之精、黄精为戊己之精、桃胶为五木之精、巨胜为五谷之精。**' +
@@ -5303,7 +5303,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'sd-13',
       title: '十二月事宜',
-      meta: '五段　一千一百九十七字',
+      meta: '五段　一千一百九十八字',
       lead:
         '**十二月是全书「宜事」最密的一章：腊八、祭灶、除夜、守岁，节令一件接一件。**' +
         '**其中最要紧的两样是药：一是「屠苏方」，一是「茵陈丸」。**' +

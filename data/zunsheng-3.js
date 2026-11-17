@@ -187,7 +187,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'jl-04',
       title: '恬逸自足条·古论（三）',
-      meta: '四段　一千五十二字',
+      meta: '四段　一千〇五十二字',
       lead:
         '**第三组从陶渊明再往下走，一路到宋人。**' +
         '**这里有酒徒、有狂士、有自筑生圹的人，也有把「清风明月」算成家产的人。**' +
@@ -745,7 +745,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'jl-13',
       title: '高子草花三品说',
-      meta: '三段　六百五十七字',
+      meta: '三段　六百五十八字',
       lead:
         '**上一章评的是木本名花，这一章评的是草花。**' +
         '**高濂把草花分成三品：上乘高品、中乘妙品、下乘具品。**' +
@@ -1340,7 +1340,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'jl-24',
       title: '床帐榻枕',
-      meta: '四段　八百四十二字',
+      meta: '四段　八百四十四字',
       lead:
         '**「怡养动用事具」是下卷的主体，前后四十余件器物，一件一条。**' +
         '**开篇四件都是床上之物：二宜床（冬夏两用）、无漏帐（有底之帐）、竹榻、石枕。**' +
@@ -1478,7 +1478,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'jl-26',
       title: '炉盆椅几',
-      meta: '二段　七百零九字',
+      meta: '二段　七百〇九字',
       lead:
         '**这一组七件，都是「让身体安顿下来」的东西：袖炉（携香暖手）、蒲石盆（夜收灯烟、晓取垂露）、仙椅（可盘足后靠）、隐几（凭以卧）、梅花纸帐、滚凳（脚底转轴摩涌泉）、蒲墩。**' +
         '**其中「滚凳」最见巧思：凳中装两根圆木，脚踩转动，涌泉穴受擦，「无烦童子」。**' +
@@ -1695,7 +1695,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'jl-31',
       title: '逸游古论一',
-      meta: '三段　四百零三字',
+      meta: '三段　四百〇三字',
       lead:
         '**下卷第二目「溪山逸游」，开篇是一串「爱山水的人」。**' +
         '**陶弘景说「实为欲界之仙都」——把人间山水直接认作仙界；**' +
@@ -1753,7 +1753,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'jl-32',
       title: '逸游古论二',
-      meta: '三段　七百零八字',
+      meta: '三段　七百〇八字',
       lead:
         '**这一组从王维的华子冈，走到王冕的赤脚上潜岳。**' +
         '**王摩诘夜登华子冈那一段，是全书最美的文字之一：「辋水涟漪，与月上下，他山远火明灭」。**' +
@@ -1960,7 +1960,7 @@ window.__BOOKS['zunsheng'].chapters = window.__BOOKS['zunsheng'].chapters.concat
     {
       id: 'jl-36',
       title: '行具舟轿',
-      meta: '二段　四百五十六字',
+      meta: '二段　四百五十八字',
       lead:
         '**这一组是「大件」：衣匣、便轿、轻舟、迭桌。**' +
         '**便轿一段，高濂写的是「悬挂」之理：坐身两旁用铜铁打成桥梁，双钩下垂，杠上用铜制二环受钩，「人坐其上，如悬挂然」——所以上山下山如履平地。**' +

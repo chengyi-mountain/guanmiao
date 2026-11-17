@@ -2,7 +2,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj41',
       title: '第41章 上士闻道',
-      meta: '七十三字',
+      meta: '一段　九十五字',
       paras: [
         {
           t: '上士闻道，勤而行之；中士闻道，若存若亡；下士闻道，大笑之。不笑不足以为道。故建言有之：明道若昧；进道若退；夷道若纇；上德若谷；太白若辱；广德若不足；建德若偷；质真若渝；大方无隅；大器晚成；大音希声；大象无形；道隐无名。夫唯道，善贷且成。',
@@ -18,7 +18,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj42',
       title: '第42章 道生一',
-      meta: '五十七字',
+      meta: '一段　七十三字',
       paras: [
         {
           t: '道生一，一生二，二生三，三生万物。万物负阴而抱阳，冲气以为和。人之所恶，唯孤、寡、不穀，而王公以为称。故物或损之而益，或益之而损。人之所教，我亦教之。强梁者不得其死，吾将以为教父。',
@@ -32,7 +32,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj43',
       title: '第43章 天下之至柔',
-      meta: '三十七字',
+      meta: '一段　三十九字',
       paras: [
         {
           t: '天下之至柔，驰骋天下之至坚。无有入无间，吾是以知无为之有益。不言之教，无为之益，天下希及之。',
@@ -45,7 +45,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj44',
       title: '第44章 名与身孰亲',
-      meta: '三十九字',
+      meta: '一段　三十九字',
       paras: [
         {
           t: '名与身孰亲？身与货孰多？得与亡孰病？是故甚爱必大费；多藏必厚亡。知足不辱，知止不殆，可以长久。',
@@ -58,7 +58,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj45',
       title: '第45章 大成若缺',
-      meta: '四十一字',
+      meta: '一段　四十字',
       paras: [
         {
           t: '大成若缺，其用不弊。大盈若冲，其用不穷。大直若屈，大巧若拙，大辩若讷。躁胜寒，静胜热。清静为天下正。',
@@ -72,7 +72,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj46',
       title: '第46章 天下有道',
-      meta: '四十一字',
+      meta: '一段　三十九字',
       paras: [
         {
           t: '天下有道，却走马以粪。天下无道，戎马生于郊。祸莫大于不知足；咎莫大于欲得。故知足之足，常足矣。',
@@ -85,7 +85,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj47',
       title: '第47章 不出户',
-      meta: '三十四字',
+      meta: '一段　三十六字',
       paras: [
         {
           t: '不出户知天下；不窥牖见天道。其出弥远，其知弥少。是以圣人不行而知，不见而名，不为而成。',
@@ -98,7 +98,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj48',
       title: '第48章 为学日益',
-      meta: '三十八字',
+      meta: '一段　四十字',
       paras: [
         {
           t: '为学日益，为道日损。损之又损，以至于无为。无为而无不为。取天下常以无事，及其有事，不足以取天下。',
@@ -111,7 +111,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj49',
       title: '第49章 圣人无常心',
-      meta: '六十三字',
+      meta: '一段　六十四字',
       paras: [
         {
           t: '圣人无常心，以百姓心为心。善者，吾善之；不善者，吾亦善之；德善。信者，吾信之；不信者，吾亦信之；德信。圣人在天下，歙歙为天下浑其心，百姓皆注其耳目，圣人皆孩之。',
@@ -125,7 +125,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj50',
       title: '第50章 出生入死',
-      meta: '七十六字',
+      meta: '一段　七十九字',
       paras: [
         {
           t: '出生入死。生之徒，十有三；死之徒，十有三；人之生，动之死地，十有三。夫何故？以其生生之厚。盖闻善摄生者，陆行不遇兕虎，入军不被甲兵；兕无所投其角，虎无所措其爪，兵无所容其刃。夫何故？以其无死地。',
@@ -140,7 +140,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj51',
       title: '第51章 道生之',
-      meta: '七十三字',
+      meta: '一段　七十一字',
       paras: [
         {
           t: '道生之，德畜之，物形之，势成之。是以万物莫不尊道而贵德。道之尊，德之贵，夫莫之命常自然。故道生之，德畜之；长之育之；亭之毒之；养之覆之。生而不有，为而不恃，长而不宰，是谓玄德。',
@@ -155,7 +155,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj52',
       title: '第52章 天下有始',
-      meta: '七十四字',
+      meta: '一段　七十二字',
       paras: [
         {
           t: '天下有始，以为天下母。既得其母，以知其子，既知其子，复守其母，没身不殆。塞其兑，闭其门，终身不勤。开其兑，济其事，终身不救。见小曰明，守柔曰强。用其光，复归其明，无遗身殃；是为习常。',
@@ -169,7 +169,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj53',
       title: '第53章 使我介然有知',
-      meta: '六十一字',
+      meta: '一段　五十二字',
       paras: [
         {
           t: '使我介然有知，行于大道，唯施是畏。大道甚夷，而民好径。朝甚除，田甚芜，仓甚虚；服文彩，带利剑，厌饮食，财货有余；是谓盗夸。非道也哉！',
@@ -182,7 +182,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj54',
       title: '第54章 善建不拔',
-      meta: '七十七字',
+      meta: '一段　九十字',
       paras: [
         {
           t: '善建不拔，善抱者不脱，子孙以祭祀不辍。修之于身，其德乃真；修之于家，其德乃余；修之于乡，其德乃长；修之于国，其德乃丰；修之于天下，其德乃普。故以身观身，以家观家，以乡观乡，以国观国，以天下观天下。吾何以知天下然哉？以此。',
@@ -196,7 +196,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj55',
       title: '第55章 含德之厚',
-      meta: '七十四字',
+      meta: '一段　八十一字',
       paras: [
         {
           t: '含德之厚，比于赤子。蜂虿虺蛇不螫，猛兽不据，攫鸟不搏。骨弱筋柔而握固。未知牝牡之合而全作，精之至也。终日号而不嗄，和之至也。知和曰常，知常曰明，益生曰祥。心使气曰强。物壮则老，谓之不道，不道早已。',
@@ -211,7 +211,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj56',
       title: '第56章 知者不言',
-      meta: '六十字',
+      meta: '一段　六十六字',
       paras: [
         {
           t: '知者不言，言者不知。塞其兑，闭其门，挫其锐，解其分，和其光，同其尘，是谓玄同。故不可得而亲，不可得而疏；不可得而利，不可得而害；不可得而贵，不可得而贱。故为天下贵。',
@@ -224,7 +224,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj57',
       title: '第57章 以正治国',
-      meta: '八十一字',
+      meta: '一段　八十八字',
       paras: [
         {
           t: '以正治国，以奇用兵，以无事取天下。吾何以知其然哉？以此：天下多忌讳，而民弥贫；民多利器，国家滋昏；人多伎巧，奇物滋起；法令滋彰，盗贼多有。故圣人云：我无为，而民自化；我好静，而民自正；我无事，而民自富；我无欲，而民自朴。',
@@ -238,7 +238,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj58',
       title: '第58章 其政闷闷',
-      meta: '六十七字',
+      meta: '一段　七十字',
       paras: [
         {
           t: '其政闷闷，其民淳淳；其政察察，其民缺缺。祸兮福之所倚，福兮祸之所伏。孰知其极？其无正。正复为奇，善复为妖。人之迷，其日固久。是以圣人方而不割，廉而不刿，直而不肆，光而不耀。',
@@ -252,7 +252,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj59',
       title: '第59章 治人事天',
-      meta: '六十三字',
+      meta: '一段　六十四字',
       paras: [
         {
           t: '治人事天莫若啬。夫唯啬，是谓早服；早服谓之重积德；重积德则无不克；无不克则莫知其极；莫知其极，可以有国；有国之母，可以长久；是谓深根固柢，长生久视之道。',
@@ -266,7 +266,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj60',
       title: '第60章 治大国',
-      meta: '四十五字',
+      meta: '一段　四十八字',
       paras: [
         {
           t: '治大国若烹小鲜。以道莅天下，其鬼不神；非其鬼不神，其神不伤人；非其神不伤人，圣人亦不伤人。夫两不相伤，故德交归焉。',
@@ -279,7 +279,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj61',
       title: '第61章 大国者下流',
-      meta: '七十四字',
+      meta: '一段　八十二字',
       paras: [
         {
           t: '大国者下流，天下之交，天下之牝。牝常以静胜牡，以静为下。故大国以下小国，则取小国；小国以下大国，则取大国。故或下以取，或下而取。大国不过欲兼畜人，小国不过欲入事人。夫两者各得其所欲，大者宜为下。',
@@ -294,7 +294,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj62',
       title: '第62章 道者万物之奥',
-      meta: '七十三字',
+      meta: '一段　八十字',
       paras: [
         {
           t: '道者万物之奥。善人之宝，不善人之所保。美言可以市，尊行可以加人。人之不善，何弃之有？故立天子，置三公，虽有拱璧以先驷马，不如坐进此道。古之所以贵此道者何？不曰：以求得，有罪以免耶？故为天下贵。',
@@ -308,7 +308,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj63',
       title: '第63章 为无为',
-      meta: '七十四字',
+      meta: '一段　七十九字',
       paras: [
         {
           t: '为无为，事无事，味无味。大小多少，报怨以德。图难于其易，为大于其细；天下难事，必作于易，天下大事，必作于细。是以圣人终不为大，故能成其大。夫轻诺必寡信，多易必多难。是以圣人犹难之，故终无难矣。',
@@ -322,7 +322,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj64',
       title: '第64章 其安易持',
-      meta: '一百零三字',
+      meta: '一段　一百二十五字',
       paras: [
         {
           t: '其安易持，其未兆易谋。其脆易泮，其微易散。为之于未有，治之于未乱。合抱之木，生于毫末；九层之台，起于累土；千里之行，始于足下。为者败之，执者失之。是以圣人无为故无败；无执故无失。民之从事，常于几成而败之。慎终如始，则无败事，是以圣人欲不欲，不贵难得之货；学不学，复众人之所过，以辅万物之自然，而不敢为。',
@@ -338,7 +338,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj65',
       title: '第65章 古之善为道者',
-      meta: '六十三个字',
+      meta: '一段　六十九字　六十三个字',
       paras: [
         {
           t: '古之善为道者，非以明民，将以愚之。民之难治，以其智多。故以智治国，国之贼；不以智治国，国之福。知此两者亦稽式。常知稽式，是谓玄德。玄德深矣，远矣，与物反矣，然后乃至大顺。',
@@ -352,7 +352,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj66',
       title: '第66章 江海',
-      meta: '六十四字',
+      meta: '一段　七十八字',
       paras: [
         {
           t: '江海所以能为百谷王者，以其善下之，故能为百谷王。是以圣人欲上民，必以言下之；欲先民，必以身后之。是以圣人处上而民不重，处前而民不害。是以天下乐推而不厌。以其不争，故天下莫能与之争。',
@@ -366,7 +366,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj67',
       title: '第67章 天下皆谓我道大',
-      meta: '八十七字',
+      meta: '一段　九十九字',
       paras: [
         {
           t: '天下皆谓我道大，似不肖。夫唯大，故似不肖。若肖久矣。其细也夫！我有三宝，持而保之。一曰慈，二曰俭，三曰不敢为天下先。慈故能勇；俭故能广；不敢为天下先，故能成器长。今舍慈且勇；舍俭且广；舍后且先；死矣！夫慈以战则胜，以守则固。天将救之，以慈卫之。',
@@ -381,7 +381,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj68',
       title: '第68章 善为士者',
-      meta: '三十八字',
+      meta: '一段　四十三字',
       paras: [
         {
           t: '善为士者，不武；善战者，不怒；善胜敌者，不与；善用人者，为之下。是谓不争之德，是谓用人之力，是谓配天古之极。',
@@ -394,7 +394,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj69',
       title: '第69章 用兵有言',
-      meta: '五十一字',
+      meta: '一段　五十四字',
       paras: [
         {
           t: '用兵有言：吾不敢为主，而为客；不敢进寸，而退尺。是谓行无行；攘无臂；扔无敌；执无兵。祸莫大于轻敌，轻敌几丧吾宝。故抗兵相加，哀者胜矣。',
@@ -408,7 +408,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj70',
       title: '第70章 吾言甚易知',
-      meta: '四十一字',
+      meta: '一段　四十七字',
       paras: [
         {
           t: '吾言甚易知，甚易行。天下莫能知，莫能行。言有宗，事有君。夫唯无知，是以不我知。知我者希，则我者贵。是以圣人被褐怀玉。',
@@ -421,7 +421,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj71',
       title: '第71章 知不知上',
-      meta: '二十七字',
+      meta: '一段　二十八字',
       paras: [
         {
           t: '知不知上；不知知病。夫唯病病，是以不病。圣人不病，以其病病，是以不病。',
@@ -434,7 +434,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj72',
       title: '第72章 民不畏威',
-      meta: '四十四字',
+      meta: '一段　四十五字',
       paras: [
         {
           t: '民不畏威，则大威至。无狎其所居，无厌其所生。夫唯不厌，是以不厌。是以圣人自知不自见；自爱不自贵。故去彼取此。',
@@ -447,7 +447,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj73',
       title: '第73章 勇于敢则杀',
-      meta: '六十字',
+      meta: '一段　六十四字',
       paras: [
         {
           t: '勇于敢则杀，勇于不敢则活。此两者，或利或害。天之所恶，孰知其故？是以圣人犹难之。天之道，不争而善胜，不言而善应，不召而自来，繟然而善谋。天网恢恢，疏而不失。',
@@ -460,7 +460,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj74',
       title: '第74章 民不畏死',
-      meta: '四十九字',
+      meta: '一段　五十五字',
       paras: [
         {
           t: '民不畏死，奈何以死惧之？若使民常畏死，而为奇者，吾得执而杀之，孰敢？常有司杀者杀。夫司杀者，是大匠斫；夫代大匠斫者，希有不伤其手矣。',
@@ -473,7 +473,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj75',
       title: '第75章 民之饥',
-      meta: '四十九字',
+      meta: '一段　五十三字',
       paras: [
         {
           t: '民之饥，以其上食税之多，是以饥。民之难治，以其上之有为，是以难治。民之轻死，以其求生之厚，是以轻死。夫唯无以生为者，是贤于贵生。',
@@ -486,7 +486,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj76',
       title: '第76章 人之生也柔弱',
-      meta: '四十七字',
+      meta: '一段　五十七字',
       paras: [
         {
           t: '人之生也柔弱，其死也坚强。万物草木之生也柔脆，其死也枯槁。故坚强者死之徒，柔弱者生之徒。是以兵强则不胜，木强则共。强大处下，柔弱处上。',
@@ -500,7 +500,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj77',
       title: '第77章 天之道',
-      meta: '五十七字',
+      meta: '一段　七十九字',
       paras: [
         {
           t: '天之道，其犹张弓与？高者抑之，下者举之；有余者损之，不足者补之。天之道，损有余而补不足。人之道，则不然，损不足以奉有余。孰能有余以奉天下，唯有道者。是以圣人为而不恃，功成而不处，其不欲见贤。',
@@ -514,7 +514,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj78',
       title: '第78章 天下莫柔弱于水',
-      meta: '五十四字',
+      meta: '一段　六十四字',
       paras: [
         {
           t: '天下莫柔弱于水，而攻坚强者莫之能胜，其无以易之。弱之胜强，柔之胜刚，天下莫不知，莫能行。是以圣人云：受国之垢，是谓社稷主；受国不祥，是谓天下王。正言若反。',
@@ -528,7 +528,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj79',
       title: '第79章 和大怨',
-      meta: '三十四字',
+      meta: '一段　四十字',
       paras: [
         {
           t: '和大怨，必有余怨；安可以为善？是以圣人执左契，而不责于人。有德司契，无德司彻。天道无亲，常与善人。',
@@ -541,7 +541,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj80',
       title: '第80章 小国寡民',
-      meta: '七十五字',
+      meta: '一段　七十五字',
       paras: [
         {
           t: '小国寡民。使有什伯之器而不用；使民重死而不远徙。虽有舟舆，无所乘之，虽有甲兵，无所陈之。使民复结绳而用之，甘其食，美其服，安其居，乐其俗。邻国相望，鸡犬之声相闻，民至老死，不相往来。',
@@ -555,7 +555,7 @@ window.__BOOKS['daodejing'].chapters = window.__BOOKS['daodejing'].chapters.conc
     {
       id: 'ddj81',
       title: '第81章 信言不美',
-      meta: '四十五字',
+      meta: '一段　五十七字',
       paras: [
         {
           t: '信言不美，美言不信。善者不辩，辩者不善。知者不博，博者不知。圣人不积，既以为人己愈有，既以与人己愈多。天之道，利而不害；圣人之道，为而不争。',
