@@ -331,11 +331,12 @@
     <button class="icon" id="closeHujian">收</button>
   </div>
   <div class="pbody">
-    <div class="pnone">
+    <div class="pnone" id="hjEmpty">
       互见索引尚未建立。<br>
       配对规则（同题异书／同术异名／引文互证）定下、<br>
       数据齐备之后，此处按主题列出互见条目与出处。
     </div>
+    <div id="hjList"></div>
   </div>
 </div>
 
@@ -352,6 +353,7 @@
   </div>
 </div>
 
+<script src="data/hujian.js"></script>
 <script>
 (function(){
   "use strict";
@@ -880,6 +882,45 @@
     });
   }
 
+  /* —— 见：互见索引（data/hujian.js 随页面先行载入） —— */
+  var KIND = { "引": "引文互证", "题": "同题异书", "术": "同术异名" };
+  function renderHujian(){
+    var box = $("#hjList"), empty = $("#hjEmpty");
+    box.innerHTML = "";
+    if (!current || !S.chap){
+      empty.style.display = ""; box.style.display = "none"; return;
+    }
+    var H = window.__HUJIAN;
+    if (!H){
+      empty.style.display = "";
+      empty.innerHTML = "互见数据未载入。<br>若以本地文件打开，请确认 data 目录与 index.html 同级。";
+      box.style.display = "none"; return;
+    }
+    var list = (H[current.id] && H[current.id][S.chap]) || [];
+    if (!list.length){
+      empty.style.display = "";
+      empty.innerHTML = "本篇暂无互见条目。<br>索引按「引文互证（八言片段）／同题异书」两路生成，<br>覆盖 293 篇、626 条，其余篇与他篇无可靠重合。";
+      box.style.display = "none"; return;
+    }
+    empty.style.display = "none"; box.style.display = "";
+    var head = el("div", "pnone", "本篇互见 " + list.length + " 条。点条目直接跳过去。");
+    head.style.margin = "0 0 6px";
+    box.appendChild(head);
+    list.forEach(function(e){
+      var meta = bookMeta(e.b);
+      var d = el("div", "pres");
+      d.appendChild(el("span", "rk",
+        (KIND[e.k] || "互见") + "｜" + ((meta && meta.title) || e.b) + "·" + e.t));
+      if (e.n) d.appendChild(el("span", "sn", "「" + e.n + "…」"));
+      d.onclick = function(){
+        closePanels();
+        pendingJumpSeg = 0;
+        openBook(e.b, e.c);
+      };
+      box.appendChild(d);
+    });
+  }
+
   /* —— 事件 —— */
   $("#btnToc").onclick = openDrawer;
   $("#mask").onclick = closeDrawer;
@@ -897,7 +938,10 @@
   }
   /* 三个面板 */
   $("#btnFind").onclick = function(){ showPanel("panelFind"); };
-  $("#btnHujian").onclick = function(){ showPanel("panelHujian"); };
+  $("#btnHujian").onclick = function(){
+    showPanel("panelHujian");
+    renderHujian();
+  };
   $("#btnJump").onclick = function(){ showPanel("panelJump"); };
   $("#closeFind").onclick = closePanels;
   $("#closeHujian").onclick = closePanels;
