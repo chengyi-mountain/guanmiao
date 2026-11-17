@@ -43,4 +43,4 @@ for (const id of Object.keys(W.__BOOKS)) {
   if (n) byBook[id] = n;
 }
 console.log('前端判级分布：甲 ' + cnt['甲'] + '／乙 ' + cnt['乙'] + '／丙 ' + cnt['丙'] + '，合计 ' + (cnt['甲'] + cnt['乙'] + cnt['丙']));
-console.log('（账面 8789 条；差的 13 条即协纪分列子注，前端按乙显示，故计入乙）');
+console.log('（账面 8795 条；其中 13 条为协纪分列子注无标，前端按乙显示，故计入乙）');
