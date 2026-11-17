@@ -27,3 +27,5 @@ ys_p*.png
 pg_log*.txt
 bx_log.txt
 _dbg.py
+_w*.png
+_c*.png
