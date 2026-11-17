@@ -27,7 +27,7 @@ for (const bid of Object.keys(BOOKS)) {
     for (const p of ch.paras || []) txt += (typeof p === 'string' ? p : (p.t || ''));
     for (const c of ch.couples || []) txt += (c.w || '');
     const clean = cjk(txt);
-    if (clean.length >= SLICE) chaps.push({ b: bid, bt: bk.title || '', c: ch.id, t: ch.title || '', txt: clean });
+    if (clean.length >= SLICE) chaps.push({ b: bid, bt: bk.title || '', c: ch.id, t: ch.title || '', txt: clean, raw: txt });
   }
 }
 
@@ -74,6 +74,28 @@ for (let i = 0; i < chaps.length; i++) for (let j = i + 1; j < chaps.length; j++
   }
 }
 
+// 同术异名：一组异称出现在不同书的两篇，即互为互见（术语表据候选表勾定，只收样本足、跨三书以上的组）
+const TERMS = [
+  ['行气', ['行气', '服气', '炼气', '运气']],
+  ['导引', ['导引', '道引', '按摩', '按跷']],
+  ['胎息', ['胎息', '闭气', '龟息']],
+  ['三尸', ['三尸', '三彭', '庚申']],
+  ['叩齿', ['叩齿', '啄齿', '击齿']],
+  ['咽津', ['咽津', '吞津', '咽唾', '漱津', '咽液']],
+  ['握固', ['握固', '握拳']],
+  ['存思', ['存思', '存想', '存神', '观想']],
+  ['守一', ['守一', '抱一', '守中']],
+  ['辟谷', ['辟谷', '却谷', '断谷', '休粮']],
+  ['服食', ['服食', '服饵', '饵药']],
+  ['沐浴', ['沐浴', '浴身', '澡浴']],
+  ['食气', ['食气', '采气', '餐霞']],
+  ['周天', ['周天', '河车', '运转']],
+  ['内视', ['内视', '内观', '返观']],
+  ['调息', ['调息', '数息', '随息']],
+  ['房中', ['房中', '御女', '还精']]
+];
+const TERM_MAX_PER_CHAP = 3;   // 每篇每组最多列 3 条
+
 const out = {};
 function put(cp, ent) {
   const bk = out[cp.b] || (out[cp.b] = {});
@@ -97,6 +119,38 @@ for (const r of ranked) {
 for (const [A, B] of titlePairs) {
   put(A, { b: B.b, c: B.c, t: B.t, k: '题', n: '' });
   put(B, { b: A.b, c: A.c, t: A.t, k: '题', n: '' });
+}
+
+// 第三路：同术异名
+for (const [name, alts] of TERMS) {
+  const members = [];   // {cp, term}
+  for (const cp of chaps) {
+    for (const a of alts) {
+      if (cp.raw.indexOf(a) >= 0) { members.push({ cp, term: a }); break; }
+    }
+  }
+  for (const A of members) {
+    const cnt = {};
+    const seen = new Set();
+    for (const B of members) {
+      if (A.cp.b === B.cp.b) continue;
+      const key = A.cp.b + '|' + A.cp.c + '|' + B.cp.b + '|' + B.cp.c;
+      if (seen.has(key)) continue;
+      if ((cnt[A.cp.b + '|' + A.cp.c] || 0) >= TERM_MAX_PER_CHAP) continue;
+      seen.add(key);
+      cnt[A.cp.b + '|' + A.cp.c] = (cnt[A.cp.b + '|' + A.cp.c] || 0) + 1;
+      const label = A.term === B.term ? name : name + '（『' + A.term + '』／『' + B.term + '』）';
+      put(A.cp, { b: B.cp.b, c: B.cp.c, t: B.cp.t, k: '术', n: label });
+    }
+  }
+}
+
+// 每篇收口：引文在前、同题次之、同术在后，总数不超过 CAP_PER_CHAP
+const CAP_PER_CHAP = 12;
+for (const b of Object.keys(out)) for (const c of Object.keys(out[b])) {
+  const order = { '引': 0, '题': 1, '术': 2 };
+  out[b][c].sort((x, y) => (order[x.k] ?? 3) - (order[y.k] ?? 3));
+  if (out[b][c].length > CAP_PER_CHAP) out[b][c].length = CAP_PER_CHAP;
 }
 
 fs.writeFileSync(path.join(DATA, 'hujian.js'),

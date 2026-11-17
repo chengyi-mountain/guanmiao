@@ -18,3 +18,12 @@ bx_log.txt
 _ct/
 juan_*.jpg
 _view_*.png
+_ocr_*.png
+_leijing_wangbing.txt
+bx_*.jpg
+juan_*.jpg
+ys_p*.png
+*_top.png
+pg_log*.txt
+bx_log.txt
+_dbg.py
