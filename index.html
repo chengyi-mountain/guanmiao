@@ -219,6 +219,39 @@
   .dlist button.pending{color:var(--ink-2);opacity:.58}
   .dlist button:active{opacity:.6}
 
+  /* —— 分级筛选（甲／乙／丙 三枚开关） —— */
+  .gtools{display:flex;gap:.3rem;align-items:center}
+  .gchip{
+    border:1px solid var(--line);background:none;color:var(--ink-2);font:inherit;
+    font-size:.74rem;letter-spacing:.08em;padding:.2rem .48rem;border-radius:2px;
+    cursor:pointer;line-height:1.6;
+  }
+  .gchip.on{background:var(--seal);color:var(--paper);border-color:var(--seal)}
+  .gchip:not(.on){opacity:.5;text-decoration:line-through}
+  body.hide-jia .cp .v[data-grade="甲"],body.hide-jia .para .v[data-grade="甲"]{display:none!important}
+  body.hide-yi .cp .v[data-grade="乙"],body.hide-yi .para .v[data-grade="乙"]{display:none!important}
+  body.hide-bing .cp .v[data-grade="丙"],body.hide-bing .para .v[data-grade="丙"]{display:none!important}
+  .flash{box-shadow:inset 0 0 0 2px var(--seal);background:rgba(156,59,46,.05);border-radius:2px}
+
+  /* —— 检／见／段三个面板共用骨架 —— */
+  .panel{position:fixed;inset:0;z-index:58;background:var(--paper);display:none;flex-direction:column}
+  body.panel-open .panel.on{display:flex}
+  .phead{
+    display:flex;align-items:center;gap:.55rem;padding:.62rem 1rem;
+    border-bottom:1px solid var(--line);background:var(--hd);
+  }
+  .phead h2{margin:0;font-size:.9rem;font-weight:400;letter-spacing:.24em;flex:0 0 auto}
+  .pbody{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.7rem 1rem 3rem}
+  .pinput{
+    width:100%;border:1px solid var(--line);background:none;color:var(--ink);
+    font:inherit;font-size:.86rem;padding:.5rem .6rem;border-radius:2px;letter-spacing:.04em;
+  }
+  .pres{font-size:.82rem;line-height:1.9;padding:.55rem 0;border-bottom:1px dashed var(--line);cursor:pointer}
+  .pres .rk{color:var(--seal);font-size:.7rem;letter-spacing:.05em;margin-right:.35rem}
+  .pres .sn{color:var(--ink-2)}
+  .pres:active{opacity:.6}
+  .pnone{padding:2.2rem 0;text-align:center;color:var(--ink-2);font-size:.84rem;line-height:2.1}
+
   @media (max-width:400px){
     .reader{padding:1.2rem 1.05rem 2.4rem}
     .chap-head h1 .tt{font-size:1.68rem}
@@ -247,6 +280,17 @@
     <button class="icon" id="btnMinus">A−</button>
     <button class="icon" id="btnPlus">A＋</button>
   </div>
+  <div class="hrow">
+    <div class="gtools" id="segGrade">
+      <button class="gchip on" data-g="甲">甲</button>
+      <button class="gchip on" data-g="乙">乙</button>
+      <button class="gchip on" data-g="丙">丙</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon" id="btnFind">检</button>
+    <button class="icon" id="btnHujian">见</button>
+    <button class="icon" id="btnJump">段</button>
+  </div>
 </header>
 
 <main class="reader" id="reader"></main>
@@ -266,6 +310,47 @@
     <div class="dlist" id="chapList"></div>
   </div>
 </aside>
+
+<div class="panel" id="panelFind">
+  <div class="phead">
+    <h2>检</h2>
+    <div class="spacer"></div>
+    <button class="gchip" id="findScope">本卷</button>
+    <button class="icon" id="closeFind">收</button>
+  </div>
+  <div class="pbody">
+    <input class="pinput" id="findInput" placeholder="键入字句，回车即查" autocomplete="off">
+    <div id="findList"></div>
+  </div>
+</div>
+
+<div class="panel" id="panelHujian">
+  <div class="phead">
+    <h2>见</h2>
+    <div class="spacer"></div>
+    <button class="icon" id="closeHujian">收</button>
+  </div>
+  <div class="pbody">
+    <div class="pnone">
+      互见索引尚未建立。<br>
+      配对规则（同题异书／同术异名／引文互证）定下、<br>
+      数据齐备之后，此处按主题列出互见条目与出处。
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panelJump">
+  <div class="phead">
+    <h2>段</h2>
+    <div class="spacer"></div>
+    <button class="icon" id="closeJump">收</button>
+  </div>
+  <div class="pbody">
+    <input class="pinput" id="jumpInput" type="number" min="1" inputmode="numeric"
+           placeholder="第几段（数字，回车即到）">
+    <div class="pnone" id="jumpHint">全篇共 0 段</div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -368,10 +453,41 @@
     return n;
   }
   function save(k, v){ try{ localStorage.setItem(KEY+k, v); }catch(e){} }
+  /* 校记一行：等级写进 data-grade，供三行筛选使用 */
+  function vLine(text){
+    var p = rich("p", "v", text);
+    p.setAttribute("data-grade", gradeOf(text));
+    return p;
+  }
   function bookMeta(id){
     for (var i=0;i<BOOKS.length;i++) if (BOOKS[i].id === id) return BOOKS[i];
     return null;
   }
+
+  /* —— 分级（v2.13） —— */
+  var GRADE_RE = /^［(按|校)·([甲乙丙])］/;
+  var GRADE_ALT = /^〔([甲乙丙])〕/;
+  function gradeOf(t){
+    var s = String(t == null ? "" : t);
+    var m = GRADE_RE.exec(s);
+    if (m) return m[2];
+    var n = GRADE_ALT.exec(s);
+    return n ? n[1] : "乙";   /* 无标者按乙（如协纪「建除十二神」①–⑪ 的分列子注） */
+  }
+  var hideG = {};
+  try { hideG = JSON.parse(lsGet("hideg", "{}")) || {}; } catch(e){ hideG = {}; }
+  function applyGrade(){
+    document.body.classList.toggle("hide-jia", !!hideG["甲"]);
+    document.body.classList.toggle("hide-yi", !!hideG["乙"]);
+    document.body.classList.toggle("hide-bing", !!hideG["丙"]);
+    var bs = $("#segGrade").children;
+    for (var i = 0; i < bs.length; i++){
+      var g = bs[i].getAttribute("data-g");
+      bs[i].className = "gchip" + (hideG[g] ? "" : " on");
+    }
+    save("hideg", JSON.stringify(hideG));
+  }
+  function togGrade(g){ hideG[g] = !hideG[g]; applyGrade(); }
 
   /* —— 主题 —— */
   function autoTheme(){
@@ -532,7 +648,7 @@
         body.appendChild(el("p", "w", cp.w));
         if (cp.g) body.appendChild(rich("p", "g", cp.g));
         if (cp.v && cp.v.length){
-          cp.v.forEach(function(line){ body.appendChild(rich("p", "v", line)); });
+          cp.v.forEach(function(line){ body.appendChild(vLine(line)); });
         }
         art.appendChild(body);
         box.appendChild(art);
@@ -548,7 +664,7 @@
           art.appendChild(el("p", "w", p.t));
           if (p.g) art.appendChild(rich("p", "g", p.g));
           if (p.v && p.v.length) {
-            p.v.forEach(function(line){ art.appendChild(rich("p", "v", line)); });
+            p.v.forEach(function(line){ art.appendChild(vLine(line)); });
           }
         }
         pbox.appendChild(art);
@@ -610,6 +726,12 @@
       S.chap = book.chapters[idx].id; save("chap", S.chap);
       renderChapter(book, idx);
       buildChapList(book);
+      if (pendingJumpSeg) {
+        var pj = pendingJumpSeg; pendingJumpSeg = 0;
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){ jumpToSeg(pj); });
+        });
+      }
     });
   }
 
@@ -660,6 +782,104 @@
     $("#progress").style.width = (p * 100).toFixed(1) + "%";
   }
 
+  /* —— 面板：检／见／段 —— */
+  var openPanel = null;
+  function showPanel(id){
+    closePanels();
+    openPanel = id;
+    document.getElementById(id).classList.add("on");
+    document.body.classList.add("panel-open");
+    if (id === "panelFind") setTimeout(function(){ $("#findInput").focus(); }, 80);
+    if (id === "panelJump") { updateJumpHint(); setTimeout(function(){ $("#jumpInput").focus(); }, 80); }
+  }
+  function closePanels(){
+    if (!openPanel) return;
+    var p = document.getElementById(openPanel);
+    if (p) p.classList.remove("on");
+    openPanel = null;
+    document.body.classList.remove("panel-open");
+  }
+
+  var pendingJumpSeg = 0;
+  function paraNodes(){ return document.querySelectorAll("#reader .para, #reader .cp"); }
+  function updateJumpHint(){
+    var n = paraNodes().length, h = $("#jumpHint");
+    if (h) h.textContent = n ? ("全篇共 " + n + " 段。段号从 1 起，回车即到。") : "此篇无正文段。";
+  }
+  function jumpToSeg(n){
+    var nodes = paraNodes();
+    if (!nodes.length) return;
+    n = Math.round(n);
+    if (!(n > 0)) return;
+    if (n > nodes.length) n = nodes.length;
+    var t = nodes[n - 1];
+    var y = t.getBoundingClientRect().top + window.scrollY - 96;
+    window.scrollTo(0, Math.max(0, y));
+    t.classList.add("flash");
+    setTimeout(function(){ t.classList.remove("flash"); }, 1800);
+  }
+
+  /* —— 检索：本卷／全库 —— */
+  var findScopeAll = false;
+  function scanBook(bk, q, out, cap){
+    (bk.chapters || []).forEach(function(ch){
+      (ch.paras || []).forEach(function(p, pi){
+        function hit(txt, kind){
+          if (out.length >= cap || txt == null) return;
+          var s = String(txt), i = s.indexOf(q);
+          if (i < 0) return;
+          out.push({
+            book: bk.id, bookTitle: bk.title || "", chap: ch.id, chapTitle: ch.title || "",
+            seg: pi + 1, kind: kind,
+            sn: s.slice(Math.max(0, i - 12), i + q.length + 34)
+          });
+        }
+        if (typeof p === "string") { hit(p, "文"); return; }
+        hit(p.t, "文"); hit(p.g, "白");
+        (p.v || []).forEach(function(n2){ hit(n2, "校"); });
+      });
+    });
+  }
+  function renderFind(list, q){
+    var box = $("#findList");
+    box.innerHTML = "";
+    if (!list.length){ box.appendChild(el("div", "pnone", "未检得「" + q + "」。")); return; }
+    list.forEach(function(h){
+      var d = el("div", "pres");
+      d.appendChild(el("span", "rk",
+        (h.bookTitle ? h.bookTitle + "·" : "") + h.chapTitle + "·段" + h.seg + "·" + h.kind));
+      d.appendChild(el("span", "sn", h.sn));
+      d.onclick = function(){
+        closePanels();
+        pendingJumpSeg = h.seg;
+        openBook(h.book, h.chap);
+      };
+      box.appendChild(d);
+    });
+  }
+  function runFind(){
+    var q = $("#findInput").value.replace(/\s+/g, "");
+    if (!q) return;
+    if (!findScopeAll){
+      if (!current){ renderFind([], q); return; }
+      var out1 = []; scanBook(current, q, out1, 80); renderFind(out1, q);
+      return;
+    }
+    var box = $("#findList");
+    box.innerHTML = "";
+    var tip = el("div", "pnone", "正在载入全库…");
+    box.appendChild(tip);
+    var ready = BOOKS.filter(function(b){ return b.state === "ready"; });
+    var out = [], done = 0;
+    ready.forEach(function(b){
+      loadBook(b.id).then(function(bk){
+        if (bk) scanBook(bk, q, out, 80);
+        done++;
+        if (done === ready.length) renderFind(out, q);
+      });
+    });
+  }
+
   /* —— 事件 —— */
   $("#btnToc").onclick = openDrawer;
   $("#mask").onclick = closeDrawer;
@@ -669,6 +889,33 @@
   };
   $("#btnMinus").onclick = function(){ bumpSize(-1); };
   $("#btnPlus").onclick = function(){ bumpSize(1); };
+
+  /* 分级三枚开关 */
+  var gbs = $("#segGrade").children;
+  for (var gi = 0; gi < gbs.length; gi++){
+    gbs[gi].onclick = function(){ togGrade(this.getAttribute("data-g")); };
+  }
+  /* 三个面板 */
+  $("#btnFind").onclick = function(){ showPanel("panelFind"); };
+  $("#btnHujian").onclick = function(){ showPanel("panelHujian"); };
+  $("#btnJump").onclick = function(){ showPanel("panelJump"); };
+  $("#closeFind").onclick = closePanels;
+  $("#closeHujian").onclick = closePanels;
+  $("#closeJump").onclick = closePanels;
+  $("#findInput").addEventListener("keydown", function(e){
+    if (e.key === "Enter") { e.preventDefault(); runFind(); }
+  });
+  $("#findScope").onclick = function(){
+    findScopeAll = !findScopeAll;
+    this.textContent = findScopeAll ? "全库" : "本卷";
+    this.className = "gchip" + (findScopeAll ? " on" : "");
+  };
+  $("#jumpInput").addEventListener("keydown", function(e){
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    var n = parseInt(this.value, 10);
+    if (!isNaN(n)) { jumpToSeg(n); closePanels(); }
+  });
 
   var segs = $("#segMode").children;
   for (var i=0;i<segs.length;i++){
@@ -699,13 +946,14 @@
     if (document.visibilityState === "hidden") savePos();
   });
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") closeDrawer();
+    if (e.key === "Escape") { closePanels(); closeDrawer(); }
   });
 
   /* —— 启动 —— */
   applyTheme();
   applySize();
   applyMode(S.mode);
+  applyGrade();
   setInterval(function(){ if (!S.theme) applyTheme(); }, 60000);
   openBook(S.book, S.chap);
 })();

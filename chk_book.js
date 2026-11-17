@@ -43,8 +43,8 @@ for (const id of Object.keys(books).sort()) {
   for (const c of (b.chapters || [])) {
     ch++;
     if (!c || !c.id || !c.title) errs.push(`章缺 id/title`);
-    if (!Array.isArray(c.paras)) { errs.push(`章 ${c.id} paras 非数组`); continue; }
-    for (const p of c.paras) {
+    if (!Array.isArray(c.paras) && !Array.isArray(c.couples)) { errs.push(`章 ${c.id} 既无 paras 也无 couples`); continue; }
+    for (const p of (c.paras || [])) {
       par++;
       if (typeof p.t !== 'string' || !p.t.trim()) errs.push(`空段: ${c.id}`);
       if (p.t && (p.t.includes('**') || p.t.includes('`'))) errs.push(`残留标记: ${c.id}`);
@@ -55,6 +55,17 @@ for (const id of Object.keys(books).sort()) {
           const m = GB.exec(n);
           if (m) g[m[1] || m[2]]++; else g['无']++;
         }
+      }
+    }
+    // 韵体书（百字碑一类）正文在 couples：一联计一段，校记照数
+    for (const cp of (c.couples || [])) {
+      par++;
+      if (typeof cp.w !== 'string' || !cp.w.trim()) errs.push(`空联: ${c.id}`);
+      if (cp.w && cp.w.includes('**')) errs.push(`残留标记: ${c.id}`);
+      for (const n of (cp.v || [])) {
+        note++;
+        const m = GB.exec(n);
+        if (m) g[m[1] || m[2]]++; else g['无']++;
       }
     }
   }

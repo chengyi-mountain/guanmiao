@@ -1,0 +1,32 @@
+﻿id               未标级    含丙词    含引文    仅标签
+zunsheng        2548     43   2513   2548
+xieji            866     19    823    853
+laolao           752      5    734    752
+baopuzi          490     76    486    490
+shoushi          287      3    273    287
+wuxingdayi       171     22    160    171
+zhouyi           153      0    151    153
+huangting        120      2    119    120
+qianjin          104      2    103    104
+wuzhen            97      0     96     97
+yanglao           80      1     76     80
+kantongqi         74      1     72     74
+zhonglv           71      0     69     71
+yangxing          60      3     58     60
+xuandu            52      5     51     52
+taiyi             45      0     44     45
+fuqi              42      0     42     42
+yijinjing         24      0     20     24
+baduanjin         21      0     21     21
+zuowang           21      1     21     21
+jingang           16      0     12     16
+qingjing          16      0     16     16
+wuqinxi           16      0     13     16
+daofahuiyuan      14      1     14     14
+tianyinzi         14      0     14     14
+yinfujing         13      0     12     13
+chifeng            9      0      9      9
+daodejing          2      0      2      2
+---
+未标级合计 6178：含丙级词 184，含引文 6024，仅带［按］/［校］标签 6165
+其余（既无丙词也无引文的普通校记）8
