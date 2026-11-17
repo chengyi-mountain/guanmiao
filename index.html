@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>观妙 · 道家典籍选读</title>
+<meta name="description" content="道家典籍选读：白文、白话、校记三态可切。底本参校，异文留痕。">
+<style>
+  :root{
+    --paper:#eee7d6;
+    --paper-2:#e4dcc6;
+    --ink:#2b2822;
+    --ink-2:#5f5849;
+    --line:rgba(43,40,34,.16);
+    --seal:#9c3b2e;
+    --hd:rgba(238,231,214,.86);
+  }
+  html[data-theme="night"]{
+    --paper:#1b1a17;
+    --paper-2:#232118;
+    --ink:#d8d1be;
+    --ink-2:#948b78;
+    --line:rgba(216,209,190,.16);
+    --seal:#c1553f;
+    --hd:rgba(27,26,23,.86);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;font-size:16px}
+  body{
+    margin:0;
+    font-family:"Songti SC","SimSun","Noto Serif SC","Source Han Serif SC",serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:radial-gradient(130% 80% at 50% -10%, var(--paper-2), transparent 62%);
+    line-height:1.9;
+    transition:background-color .4s ease,color .4s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* —— 顶栏 —— */
+  .bar{position:fixed;top:0;left:0;height:2px;width:100%;z-index:52;background:transparent}
+  .progress{height:2px;width:0;background:var(--seal);opacity:.6;transition:width .1s linear}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--hd);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .hrow{display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem}
+  .hrow:last-child{padding-top:0;padding-bottom:.55rem}
+  .crumb{
+    border:0;background:none;color:var(--ink);font:inherit;font-size:.94rem;
+    letter-spacing:.14em;padding:.1rem .1rem;cursor:pointer;display:flex;align-items:center;gap:.35rem;
+  }
+  .crumb .chev{color:var(--seal);font-size:.8rem;letter-spacing:0}
+  /* 长章题在顶栏一律单行截断，不折行、不挤压右侧按钮 */
+  .crumb .txt-ell{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;
+  }
+  .crumb{min-width:0;flex:1 1 auto}
+  #bookName{white-space:nowrap;flex:0 0 auto}
+  .crumb:active{opacity:.6}
+  .spacer{flex:1 1 auto}
+  .icon{
+    border:1px solid var(--line);background:none;color:var(--ink-2);
+    font:inherit;font-size:.76rem;letter-spacing:.06em;
+    padding:.24rem .52rem;border-radius:2px;cursor:pointer;line-height:1.6;
+  }
+  .icon:active{opacity:.6}
+  .seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+  .seg button{
+    border:0;background:none;color:var(--ink-2);font:inherit;font-size:.76rem;
+    letter-spacing:.1em;padding:.24rem .62rem;cursor:pointer;line-height:1.6;
+  }
+  .seg button.on{background:var(--seal);color:var(--paper)}
+  .seg button:not(.on):active{opacity:.6}
+
+  /* —— 正文 —— */
+  .reader{max-width:34rem;margin:0 auto;padding:1.4rem 1.25rem 3rem}
+
+  .chap-head{position:relative;text-align:center;padding:1.6rem 0 1.1rem;border-bottom:1px solid var(--line)}
+  .chap-head h1{
+    margin:0 0 .65rem;font-weight:400;letter-spacing:0;font-size:1.9rem;
+    font-family:"Kaiti SC","KaiTi","STKaiti",serif;
+    /* 留出右上「目录」竖签的宽度，长章题不再被签角压住 */
+    padding:0 1.6rem;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  .chap-head h1 .tp{
+    display:block;font-size:.8rem;letter-spacing:.46em;padding-left:.46em;
+    color:var(--ink-2);margin-bottom:.55rem;
+  }
+  .chap-head h1 .tt{
+    display:block;font-size:1.9rem;letter-spacing:.2em;line-height:1.45;
+    /* 左右各留 1.3rem：长章题折行时不与右上「目录」竖签相压，居中不改 */
+    padding:0 1.3rem;text-indent:.2em;
+    /* 六字以上章题折行：均衡断行，行距一致；不把两字词拆散 */
+    text-wrap:balance;
+    overflow-wrap:break-word;
+    word-break:normal;
+    hanging-punctuation:allow-end;
+  }
+  .chap-meta{font-size:.74rem;letter-spacing:.17em;color:var(--ink-2)}
+  .seal{
+    position:absolute;right:.1rem;top:1.5rem;
+    -webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;
+    font-size:.62rem;letter-spacing:.26em;color:var(--seal);
+    border:1px solid var(--seal);border-radius:2px;padding:.46rem .2rem;opacity:.85;
+  }
+
+  .lead{
+    padding:1.25rem 0 1.35rem;margin:0 0 1rem;
+    font-size:.9rem;line-height:2.05;color:var(--ink-2);
+    text-align:justify;border-bottom:1px dashed var(--line);
+    max-height:7.5rem;overflow:hidden;
+    -webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 68%,transparent 100%);
+  }
+  body.lead-open .lead{
+    max-height:none;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .lead-more{
+    display:none;margin:-.7rem 0 1rem;padding:.1rem 0;
+    border:0;background:none;color:var(--seal);
+    font:inherit;font-size:.78rem;letter-spacing:.14em;cursor:pointer;
+  }
+  .lead-more.on{display:inline-block}
+  .lead-more:active{opacity:.6}
+
+  .cp{display:flex;gap:.5rem;padding:.5rem 0 1.1rem}
+  .cp .no{
+    flex:0 0 auto;width:.95rem;padding-top:.16rem;
+    font-size:.65rem;line-height:1.9;color:var(--ink-2);opacity:.5;letter-spacing:0;
+  }
+  .cp .body{flex:1 1 auto;min-width:0}
+  .cp .w{margin:0;font-size:1.22rem;line-height:1.85;letter-spacing:.13em}
+  .cp .g{
+    display:none;margin:.42rem 0 0;font-size:.87rem;line-height:1.9;
+    color:var(--ink-2);letter-spacing:.02em;text-align:justify;
+  }
+  .cp .v{
+    display:none;margin:.4rem 0 0;font-size:.79rem;line-height:1.85;
+    color:var(--seal);letter-spacing:.02em;text-align:justify;
+  }
+
+  /* 经文（散体） */
+  .para{padding:.3rem 0 1.05rem}
+  .para .w{
+    margin:0;font-size:1.1rem;line-height:2;letter-spacing:.05em;text-align:justify;
+  }
+  .para .g{
+    display:none;margin:.42rem 0 0;font-size:.86rem;line-height:1.9;
+    color:var(--ink-2);letter-spacing:.02em;text-align:justify;
+  }
+  .para .v{
+    display:none;margin:.4rem 0 0;font-size:.78rem;line-height:1.85;
+    color:var(--seal);letter-spacing:.02em;text-align:justify;
+  }
+
+  body[data-mode="gloss"] .cp .g{display:block}
+  body[data-mode="variant"] .cp .v{display:block}
+  body[data-mode="gloss"] .para .g{display:block}
+  body[data-mode="variant"] .para .v{display:block}
+
+  .colophon{
+    margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--line);
+    font-size:.73rem;line-height:1.9;color:var(--ink-2);letter-spacing:.02em;
+  }
+  .colophon b{font-weight:400;color:var(--ink)}
+
+  .empty{padding:5rem 0;text-align:center;color:var(--ink-2);font-size:.9rem;letter-spacing:.1em;line-height:2.2}
+
+  .todo-note{
+    margin:2rem 0 0;padding:1.6rem 1rem 1.5rem;border:1px dashed var(--line);
+    text-align:center;color:var(--ink-2);font-size:.86rem;letter-spacing:.06em;line-height:2.2;
+  }
+
+  .foot{display:flex;gap:.6rem;justify-content:space-between;max-width:34rem;margin:0 auto;padding:0 1.25rem 3rem}
+  .foot button{
+    border:1px solid var(--line);background:none;color:var(--ink-2);font:inherit;
+    font-size:.8rem;letter-spacing:.14em;padding:.5rem 1.1rem;border-radius:2px;cursor:pointer;
+  }
+  .foot button:disabled{opacity:.32;cursor:default}
+
+  /* —— 目录抽屉 —— */
+  .mask{
+    position:fixed;inset:0;background:rgba(0,0,0,.34);z-index:54;
+    opacity:0;pointer-events:none;transition:opacity .26s ease;
+  }
+  body.drawer-open .mask{opacity:1;pointer-events:auto}
+
+  .drawer{
+    position:fixed;top:0;left:0;bottom:0;z-index:56;
+    width:min(88vw,23rem);display:flex;
+    background:var(--paper);border-right:1px solid var(--line);
+    transform:translateX(-102%);transition:transform .28s cubic-bezier(.3,.8,.3,1);
+    box-shadow:0 0 2rem rgba(0,0,0,.16);
+  }
+  body.drawer-open .drawer{transform:none}
+  .dcol{display:flex;flex-direction:column;min-width:0;padding:.9rem .2rem 1rem}
+  .dcol.books{width:38%}
+  .dcol.chaps{width:62%;border-left:1px solid var(--line)}
+  .dhead{
+    font-size:.7rem;letter-spacing:.3em;color:var(--ink-2);
+    padding:.2rem .9rem .7rem;border-bottom:1px solid var(--line);margin-bottom:.4rem;
+  }
+  .dlist{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto}
+  .dlist button{
+    display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);
+    font:inherit;font-size:.86rem;letter-spacing:.1em;line-height:1.7;
+    padding:.5rem .9rem;cursor:pointer;border-left:2px solid transparent;
+  }
+  .dlist button small{display:block;font-size:.66rem;letter-spacing:.06em;color:var(--ink-2);opacity:.8;margin-top:.1rem}
+  .dlist button.on{border-left-color:var(--seal);color:var(--seal)}
+  .dlist button.pending{color:var(--ink-2);opacity:.58}
+  .dlist button:active{opacity:.6}
+
+  @media (max-width:400px){
+    .reader{padding:1.2rem 1.05rem 2.4rem}
+    .chap-head h1 .tt{font-size:1.68rem}
+    .cp .w{font-size:1.16rem;letter-spacing:.1em}
+    .hrow{padding-left:.85rem;padding-right:.85rem}
+  }
+</style>
+</head>
+<body data-mode="plain">
+
+<div class="bar"><div class="progress" id="progress"></div></div>
+
+<header>
+  <div class="hrow">
+    <button class="crumb" id="btnToc"><span id="bookName">百字碑</span><span class="chev">›</span><span id="chapName" class="txt-ell"></span></button>
+    <div class="spacer"></div>
+    <button class="icon" id="btnTheme">夜</button>
+  </div>
+  <div class="hrow">
+    <div class="seg" id="segMode">
+      <button data-mode="plain" class="on">原</button>
+      <button data-mode="gloss">白</button>
+      <button data-mode="variant">校</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon" id="btnMinus">A−</button>
+    <button class="icon" id="btnPlus">A＋</button>
+  </div>
+</header>
+
+<main class="reader" id="reader"></main>
+<nav class="foot">
+  <button id="btnPrev">上一篇</button>
+  <button id="btnNext">下一篇</button>
+</nav>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-label="目录">
+  <div class="dcol books">
+    <div class="dhead">卷</div>
+    <div class="dlist" id="bookList"></div>
+  </div>
+  <div class="dcol chaps">
+    <div class="dhead">篇</div>
+    <div class="dlist" id="chapList"></div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+
+  var BOOKS = [
+    /* —— 山卷·玄典（按字数升序，依《五术汇宗》书目总表）—— */
+    { id:"baiziming", title:"百字碑",     sub:"吕岩",   kind:"verse", file:"data/baiziming.js", state:"ready" },
+    { id:"yinfujing", title:"阴符经",     sub:"托名黄帝", kind:"prose", file:"data/yinfujing.js", state:"ready" },
+    { id:"qingjing",  title:"清静经",     sub:"托名太上老君", kind:"prose", file:"data/qingjing.js", state:"ready" },
+    { id:"tianyinzi", title:"天隐子",     sub:"司马承祯 述", kind:"prose", file:"data/tianyinzi.js", state:"ready" },
+    { id:"daodejing", title:"道德经",     sub:"老子（旧题）", kind:"prose", state:"ready",
+      files:["data/daodejing.js","data/daodejing-2.js"] },
+    { id:"zuowang",   title:"坐忘论",     sub:"司马承祯", kind:"prose", file:"data/zuowang.js", state:"ready" },
+    { id:"xuandu",    title:"道藏短经选读", sub:"",       kind:"prose", file:"data/xuandu.js", state:"ready" },
+    { id:"baopuzi",   title:"抱朴子",     sub:"葛洪",    kind:"prose",
+      files:["data/baopuzi.js","data/baopuzi-2.js","data/baopuzi-3.js","data/baopuzi-4.js","data/baopuzi-5.js","data/baopuzi-6.js"],
+      state:"ready" },
+    /* —— 山卷·养生 —— */
+    { id:"yanglao",   title:"养老奉亲书", sub:"陈直",     kind:"prose", state:"ready", file:"data/yanglao.js" },
+    { id:"qianjin",   title:"千金方·养性", sub:"孙思邈",  kind:"prose", file:"data/qianjin.js", state:"ready" },
+    { id:"yangxing",  title:"养性延命录", sub:"陶弘景",   kind:"prose", file:"data/yangxing.js", state:"ready" },
+    { id:"shoushi",   title:"寿世青编",   sub:"尤乘",     kind:"prose", file:"data/shoushi.js", state:"ready" },
+    { id:"laolao",    title:"老老恒言",   sub:"曹庭栋",   kind:"prose", file:"data/laolao.js", state:"ready" },
+    { id:"zunsheng",  title:"遵生八笺",   sub:"高濂",     kind:"prose", state:"ready",
+      files:["data/zunsheng.js","data/zunsheng-2.js","data/zunsheng-3.js","data/zunsheng-4.js",
+             "data/zunsheng-5.js","data/zunsheng-6.js","data/zunsheng-7.js","data/zunsheng-8.js"] },
+    /* —— 山卷·内丹（含存思，黄庭经归此）—— */
+    { id:"wuzhen",    title:"悟真篇",     sub:"张伯端",   kind:"verse", state:"ready", file:"data/wuzhen.js" },
+    { id:"fuqi",      title:"服气精义论", sub:"司马承祯", kind:"prose", state:"ready", file:"data/fuqi.js" },
+    { id:"huangting", title:"黄庭经",     sub:"托名老君", kind:"prose", state:"ready", file:"data/huangting.js" },
+    { id:"kantongqi", title:"周易参同契", sub:"魏伯阳",   kind:"prose", state:"ready", file:"data/kantongqi.js" },
+    { id:"zhonglv",   title:"钟吕传道集", sub:"钟离权述·吕岩集", kind:"prose", state:"ready", file:"data/zhonglv.js" },
+    { id:"taiyi",     title:"太乙金华宗旨", sub:"托名吕岩", kind:"prose", file:"data/taiyi.js", state:"ready" },
+    /* —— 山卷·导引动功 —— */
+    { id:"chifeng",   title:"赤凤髓",     sub:"周履靖辑", kind:"form",  state:"ready", file:"data/chifeng.js" },
+    { id:"baduanjin", title:"八段锦",     sub:"旧题岳飞", kind:"form",  state:"ready", file:"data/baduanjin.js" },
+    { id:"yijinjing", title:"易筋经",     sub:"",       kind:"form",  state:"ready", file:"data/yijinjing.js" },
+    { id:"jingang",   title:"八部金刚功", sub:"",       kind:"form",  state:"ready", file:"data/jingang.js" },
+    { id:"wuqinxi",   title:"五禽戏",     sub:"华佗（传）", kind:"form",  state:"ready", file:"data/wuqinxi.js" },
+    /* —— 山卷·符箓科仪（选录卷一书，只收理论戒律，不载法诀）—— */
+    { id:"daofahuiyuan", title:"道法会元（选录）", sub:"佚名汇编·清微派", kind:"prose", state:"ready", file:"data/daofahuiyuan.js" },
+    /* —— 道枢卷·阴阳五行干支（按字数升序，依《五术汇宗》书目总表）—— */
+    { id:"wuxingdayi", title:"五行大义",   sub:"隋·萧吉",  kind:"prose", state:"ready", file:"data/wuxingdayi.js" },
+    { id:"zhouyi", title:"周易",   sub:"经传　新译",  kind:"prose", state:"ready", file:"data/zhouyi.js" },
+    { id:"xieji",  title:"协纪辨方书", sub:"择吉　本原·义例·公规·利用·附录·辨讹", kind:"prose", state:"ready", file:"data/xieji.js" },
+    { id:"neijing", title:"黄帝内经", sub:"医经　素问", kind:"prose", state:"ready", file:"data/neijing.js" },
+    { id:"lingshu", title:"黄帝内经·灵枢", sub:"医经　灵枢", kind:"prose", state:"ready", file:"data/lingshu.js" }
+  ];
+
+  var KEY = "guanmiao.";
+  function lsGet(k, d){
+    try{ var v = localStorage.getItem(KEY + k); return (v === null) ? d : v; }catch(e){ return d; }
+  }
+  var S = {
+    book: lsGet("book", "baiziming"),
+    chap: lsGet("chap", ""),
+    mode: lsGet("mode", "plain"),
+    size: parseFloat(lsGet("size", "16")) || 16,
+    theme: lsGet("theme", "")     // "" = 按时辰自动
+  };
+
+  var loaded = {};   // id -> book object
+  var current = null;
+
+  /* —— 续读位置：按「卷|篇」各自记 —— */
+  var positions = {};
+  try { positions = JSON.parse(lsGet("pos", "{}")) || {}; } catch(e){ positions = {}; }
+  function posKey(id, chap){ return id + "|" + chap; }
+  function persistPos(){
+    try { localStorage.setItem(KEY + "pos", JSON.stringify(positions)); } catch(e){}
+  }
+  function savePos(){
+    if (!current || !S.chap) return;
+    positions[posKey(S.book, S.chap)] = Math.round(window.scrollY);
+    persistPos();
+  }
+
+  function $(sel){ return document.querySelector(sel); }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  /* 白话与校记里的 **强调** 转为 <strong>；不解析任何其他标记 */
+  function rich(tag, cls, text){
+    var n = el(tag, cls, null);
+    if (text == null) return n;
+    var re = /\*\*([^*]+)\*\*/g, last = 0, m;
+    while ((m = re.exec(text)) !== null){
+      if (m.index > last) n.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var st = document.createElement("strong");
+      st.textContent = m[1];
+      n.appendChild(st);
+      last = re.lastIndex;
+    }
+    /* 落单的 **（不成对）不留字面，直接丢弃 */
+    n.appendChild(document.createTextNode(text.slice(last).split("**").join("")));
+    return n;
+  }
+  function save(k, v){ try{ localStorage.setItem(KEY+k, v); }catch(e){} }
+  function bookMeta(id){
+    for (var i=0;i<BOOKS.length;i++) if (BOOKS[i].id === id) return BOOKS[i];
+    return null;
+  }
+
+  /* —— 主题 —— */
+  function autoTheme(){
+    var h = new Date().getHours();
+    return (h >= 6 && h < 18) ? "day" : "night";
+  }
+  function applyTheme(){
+    var t = S.theme || autoTheme();
+    document.documentElement.setAttribute("data-theme", t);
+    $("#btnTheme").textContent = (t === "day") ? "夜" : "昼";
+  }
+  function setTheme(t){ S.theme = t; save("theme", t); applyTheme(); }
+
+  /* —— 字号 —— */
+  function applySize(){
+    document.documentElement.style.fontSize = S.size + "px";
+  }
+  function bumpSize(d){
+    S.size = Math.max(13, Math.min(23, Math.round((S.size + d) * 10) / 10));
+    save("size", S.size); applySize();
+  }
+
+  /* —— 三态（切换时锚定当前正在读的联/段，避免跳行） —— */
+  function findAnchor(){
+    var nodes = document.querySelectorAll(".cp, .para");
+    var headerH = 96;
+    for (var i = 0; i < nodes.length; i++) {
+      var b = nodes[i].getBoundingClientRect();
+      if (b.bottom > headerH) return { el: nodes[i], top: b.top };
+    }
+    return null;
+  }
+  function applyMode(m, keepAnchor){
+    var anchor = keepAnchor ? findAnchor() : null;
+    S.mode = m; save("mode", m);
+    document.body.setAttribute("data-mode", m);
+    var bs = $("#segMode").children;
+    for (var i = 0; i < bs.length; i++){
+      bs[i].className = (bs[i].getAttribute("data-mode") === m) ? "on" : "";
+    }
+    if (anchor) {
+      requestAnimationFrame(function(){
+        var d = anchor.el.getBoundingClientRect().top - anchor.top;
+        if (Math.abs(d) > 1) window.scrollBy(0, d);
+      });
+    }
+  }
+
+  /* —— 数据加载 —— */
+  function loadBook(id){
+    return new Promise(function(res, rej){
+      if (loaded[id]) return res(loaded[id]);
+      var meta = bookMeta(id);
+      if (!meta || meta.state !== "ready") return res(null);
+      var list = (meta.files && meta.files.length) ? meta.files.slice()
+               : (meta.file ? [meta.file] : []);
+      if (!list.length) return res(null);
+      var i = 0;
+      function step(){
+        if (i >= list.length){
+          var b = window.__BOOKS && window.__BOOKS[id];
+          if (!b) return res(null);
+          loaded[id] = b; return res(b);
+        }
+        var sc = document.createElement("script");
+        sc.src = list[i++];
+        sc.onload = step;
+        sc.onerror = function(){ res(null); };
+        document.head.appendChild(sc);
+      }
+      step();
+    });
+  }
+
+  /* —— 渲染 —— */
+  function renderEmpty(msg){
+    var r = $("#reader");
+    r.innerHTML = "";
+    var box = el("div", "empty");
+    var lines = msg.split("\n");
+    for (var i=0;i<lines.length;i++) box.appendChild(el("p", null, lines[i]));
+    r.appendChild(box);
+    $("#btnPrev").disabled = true;
+    $("#btnNext").disabled = true;
+  }
+
+  function fitTitle(sp, s){
+    if (!sp) return;
+    var n = String(s).replace(/[·\s　]/g, "").length;
+    var fs = n <= 5 ? 1.9 : n === 6 ? 1.66 : n === 7 ? 1.48 : n === 8 ? 1.32
+           : n === 9 ? 1.2 : n === 10 ? 1.1 : n === 11 ? 0.96 : n === 12 ? 0.9 : 0.84;
+    if (window.innerWidth < 430) fs = Math.min(fs, 1.68);
+    sp.style.fontSize = fs + "rem";
+  }
+
+  function renderChapter(book, idx){
+    var ch = book.chapters[idx];
+    var r = $("#reader");
+    r.innerHTML = "";
+    var cparts = String(ch.title).split(" · ");
+    $("#chapName").textContent = (book.chapters.length > 1)
+      ? (cparts.length === 2 ? cparts[0] : ch.title) : "";
+    var chev = document.querySelector(".crumb .chev");
+    if (chev) chev.style.display = $("#chapName").textContent ? "" : "none";
+
+    var head = el("div", "chap-head");
+    var parts = String(ch.title).split(" · ");
+    if (parts.length === 2) {
+      var h1 = el("h1", null);
+      h1.appendChild(el("span", "tp", parts[0]));
+      var tt = el("span", "tt", parts[1]);
+      fitTitle(tt, parts[1]);
+      h1.appendChild(tt);
+      head.appendChild(h1);
+    } else {
+      var h1b = el("h1", null);
+      var ttb = el("span", "tt", ch.title);
+      fitTitle(ttb, ch.title);
+      h1b.appendChild(ttb);
+      head.appendChild(h1b);
+    }
+    var seal = el("span", "seal", "澄一");
+    head.appendChild(seal);
+    if (ch.meta) head.appendChild(el("div", "chap-meta", ch.meta));
+    r.appendChild(head);
+
+    if (ch.lead) {
+      var leadEl = el("div", "lead");
+      // 导读：**…** 为强调；其余一律转义，避免注入
+      leadEl.innerHTML = String(ch.lead).split("**").map(function(s, i){
+        var t = s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return (i % 2 === 1) ? "<b>" + t + "</b>" : t;
+      }).join("");
+      r.appendChild(leadEl);
+      var more = el("button", "lead-more", "展开导读");
+      more.onclick = function(){
+        var open = document.body.classList.toggle("lead-open");
+        more.textContent = open ? "收起导读" : "展开导读";
+      };
+      r.appendChild(more);
+      // 内容不超过折叠高度时，不显示展开按钮
+      requestAnimationFrame(function(){
+        document.body.classList.remove("lead-open");
+        if (leadEl.scrollHeight > leadEl.clientHeight + 4) more.classList.add("on");
+        else more.remove();
+      });
+    }
+
+    if (ch.todo) {
+      r.appendChild(el("div", "todo-note",
+        "此篇待校。底本与参校本已定，正文、白话与校记随后批交付。"));
+    } else if (book.kind === "verse" && (ch.couples || []).length) {
+      var box = el("div", "couplets");
+      (ch.couples || []).forEach(function(cp, i){
+        var art = el("article", "cp");
+        art.appendChild(el("span", "no", String(i + 1)));
+        var body = el("div", "body");
+        body.appendChild(el("p", "w", cp.w));
+        if (cp.g) body.appendChild(rich("p", "g", cp.g));
+        if (cp.v && cp.v.length){
+          cp.v.forEach(function(line){ body.appendChild(rich("p", "v", line)); });
+        }
+        art.appendChild(body);
+        box.appendChild(art);
+      });
+      r.appendChild(box);
+    } else {
+      var pbox = el("div", "paras");
+      (ch.paras || []).forEach(function(p){
+        var art = el("article", "para");
+        if (typeof p === "string") {
+          art.appendChild(el("p", "w", p));
+        } else {
+          art.appendChild(el("p", "w", p.t));
+          if (p.g) art.appendChild(rich("p", "g", p.g));
+          if (p.v && p.v.length) {
+            p.v.forEach(function(line){ art.appendChild(rich("p", "v", line)); });
+          }
+        }
+        pbox.appendChild(art);
+      });
+      r.appendChild(pbox);
+    }
+
+    if (book.base) {
+      var col = el("div", "colophon");
+      col.appendChild(el("span", null, "底本："));
+      col.appendChild(el("b", null, book.base));
+      if (book.refs && book.refs.length) {
+        col.appendChild(el("span", null, "　参校："));
+        col.appendChild(el("b", null, book.refs.join("、")));
+      }
+      col.appendChild(el("span", null, "　异文入校记，正文不改底本。白话与校记为编者自撰。"));
+      r.appendChild(col);
+    }
+
+    $("#btnPrev").disabled = (idx <= 0);
+    $("#btnNext").disabled = (idx >= book.chapters.length - 1);
+
+    // 回到该篇上次读到的位置（首次进入则回到顶部）
+    var y = positions[posKey(book.id, ch.id)] || 0;
+    requestAnimationFrame(function(){
+      window.scrollTo(0, y);
+      updateProgress();
+    });
+  }
+
+  function openBook(id, chapId){
+    savePos();
+    var meta = bookMeta(id);
+    if (!meta) return;
+    S.book = id; save("book", id);
+    $("#bookName").textContent = meta.title;
+
+    if (meta.state !== "ready") {
+      current = null;
+      S.chap = ""; save("chap", "");
+      renderEmpty("此卷尚未校定。\n底本与参校本确定后，与其他卷同一标准录入。");
+      buildChapList(null);
+      return;
+    }
+
+    loadBook(id).then(function(book){
+      if (!book) {
+        current = null;
+        renderEmpty("此卷文本未能载入。\n若以本地文件打开，请确认 data 目录与 index.html 同级。");
+        buildChapList(null);
+        return;
+      }
+      current = book;
+      $("#bookName").textContent = book.title || meta.title;
+      var idx = 0;
+      if (chapId) {
+        for (var i=0;i<book.chapters.length;i++) if (book.chapters[i].id === chapId) idx = i;
+      }
+      S.chap = book.chapters[idx].id; save("chap", S.chap);
+      renderChapter(book, idx);
+      buildChapList(book);
+    });
+  }
+
+  function buildChapList(book){
+    var list = $("#chapList");
+    list.innerHTML = "";
+    if (!book) return;
+    book.chapters.forEach(function(ch, i){
+      var b = el("button", i === currentIdx() ? "on" : "", ch.title);
+      if (ch.meta) b.appendChild(el("small", null, ch.meta));
+      b.onclick = function(){ closeDrawer(); openBook(book.id, ch.id); };
+      list.appendChild(b);
+    });
+  }
+
+  function currentIdx(){
+    if (!current || !S.chap) return 0;
+    for (var i=0;i<current.chapters.length;i++) if (current.chapters[i].id === S.chap) return i;
+    return 0;
+  }
+
+  function buildBookList(){
+    var list = $("#bookList");
+    list.innerHTML = "";
+    BOOKS.forEach(function(b){
+      var cls = "pending";
+      if (b.id === S.book) cls = "on" + (b.state === "ready" ? "" : " pending");
+      var btn = el("button", cls, b.title);
+      if (b.sub) btn.appendChild(el("small", null, b.sub));
+      if (b.state !== "ready") btn.appendChild(el("small", null, "待校"));
+      btn.onclick = function(){ openBook(b.id, ""); buildBookList(); };
+      list.appendChild(btn);
+    });
+  }
+
+  /* —— 抽屉 —— */
+  function openDrawer(){
+    buildBookList(); buildChapList(current);
+    document.body.classList.add("drawer-open");
+  }
+  function closeDrawer(){ document.body.classList.remove("drawer-open"); }
+
+  /* —— 进度 —— */
+  function updateProgress(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    $("#progress").style.width = (p * 100).toFixed(1) + "%";
+  }
+
+  /* —— 事件 —— */
+  $("#btnToc").onclick = openDrawer;
+  $("#mask").onclick = closeDrawer;
+  $("#btnTheme").onclick = function(){
+    var now = document.documentElement.getAttribute("data-theme");
+    setTheme(now === "day" ? "night" : "day");
+  };
+  $("#btnMinus").onclick = function(){ bumpSize(-1); };
+  $("#btnPlus").onclick = function(){ bumpSize(1); };
+
+  var segs = $("#segMode").children;
+  for (var i=0;i<segs.length;i++){
+    segs[i].onclick = function(){ applyMode(this.getAttribute("data-mode"), true); };
+  }
+
+  $("#btnPrev").onclick = function(){
+    if (!current) return;
+    var i = currentIdx();
+    if (i > 0) openBook(current.id, current.chapters[i-1].id);
+  };
+  $("#btnNext").onclick = function(){
+    if (!current) return;
+    var i = currentIdx();
+    if (i < current.chapters.length - 1) openBook(current.id, current.chapters[i+1].id);
+  };
+
+  var saveTimer = null;
+  function onScroll(){
+    updateProgress();
+    if (saveTimer) return;
+    saveTimer = setTimeout(function(){ saveTimer = null; savePos(); }, 400);
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  window.addEventListener("resize", updateProgress);
+  window.addEventListener("pagehide", savePos);
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") savePos();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeDrawer();
+  });
+
+  /* —— 启动 —— */
+  applyTheme();
+  applySize();
+  applyMode(S.mode);
+  setInterval(function(){ if (!S.theme) applyTheme(); }, 60000);
+  openBook(S.book, S.chap);
+})();
+</script>
+</body>
+</html>

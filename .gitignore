@@ -1,0 +1,14 @@
+# 备份与临时产物不入库
+*.bak_*
+*.bak
+*.tmp
+__pycache__/
+*.pyc
+
+# 读图缓存（渲染出的整页图、版心拼图）另放 ../_guanmiao读图缓存，不入库
+ys_p*.png
+*_top.png
+bx_*.jpg
+_c_*.png
+pg_log*.txt
+bx_log.txt
