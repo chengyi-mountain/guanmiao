@@ -43,3 +43,7 @@ _probe390*
 
 # 清点导出（临时）
 _base_dump.txt
+
+# 义理举证导出（临时）
+_yili_ev*.txt
+_base_dump.txt
