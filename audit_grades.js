@@ -11,7 +11,8 @@ files = base.concat(chunks);
 const W = {};
 for (const f of files) { try { new Function('window', fs.readFileSync(path.join(dir, f), 'utf8'))(W); } catch (e) { console.log('装载失败 ' + f + '：' + e.message); } }
 
-const M = /［(按|校)·([甲乙丙])］/g;
+const M = /［(按|校)·([甲乙丙])］|〔([甲乙丙])〕/g;
+const START = /^(［(按|校)·[甲乙丙]］|〔[甲乙丙]〕)/;
 const total = { t: 0, g: 0, lead: 0, vStart: 0, vMid: 0, other: 0 };
 const bad = [];
 for (const id of Object.keys(W.__BOOKS).sort()) {
@@ -26,7 +27,17 @@ for (const id of Object.keys(W.__BOOKS).sort()) {
       for (const n of (p.v || [])) {
         const m = String(n).match(M);
         if (!m) continue;
-        if (/^［(按|校)·[甲乙丙]］/.test(n)) { cnt.vStart += 1; if (m.length > 1) cnt.vMid += m.length - 1; }
+        if (START.test(n)) { cnt.vStart += 1; if (m.length > 1) cnt.vMid += m.length - 1; }
+        else cnt.vMid += m.length;
+      }
+    }
+    // 韵体书（百字碑）：正文在校记同挂 couples.v，一并扫
+    for (const cp of c.couples || []) {
+      if (cp.w) { const m = String(cp.w).match(M); if (m) cnt.t += m.length; }
+      for (const n of (cp.v || [])) {
+        const m = String(n).match(M);
+        if (!m) continue;
+        if (START.test(n)) { cnt.vStart += 1; if (m.length > 1) cnt.vMid += m.length - 1; }
         else cnt.vMid += m.length;
       }
     }
