@@ -36,3 +36,7 @@ _c*.png
 _sheet_*.jpg
 _ct/
 _t*.png
+
+# 390px 前端自检临时件（探针页与截图）
+_ui390*.png
+_probe390*
