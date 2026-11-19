@@ -47,3 +47,6 @@ _base_dump.txt
 # 义理举证导出（临时）
 _yili_ev*.txt
 _base_dump.txt
+
+# 校勘说明分批记录抽取导出
+_cs_index.txt
