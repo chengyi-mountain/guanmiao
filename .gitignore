@@ -29,3 +29,9 @@ bx_log.txt
 _dbg.py
 _w*.png
 _c*.png
+
+# 读图临时件
+_w*.png
+_c*.png
+_sheet_*.jpg
+_ct/
