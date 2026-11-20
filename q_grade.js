@@ -2,6 +2,9 @@
 // 输出：(1) 全书分布表（书｜甲｜乙｜丙｜无标｜合计）
 //       (2) 丙级 ≥2 的篇目表（书｜篇｜甲｜乙｜丙）
 //       (3) 合计行与甲乙比、丙占比
+//       (4) 续行统计：同一段 v 数组内，无自标但承前一条标记者（【按·乙】引出 ①②③ 式列举即为典型）
+// 口径说明：v 数组按行渲染（index.html 第 668–669 行逐行 vLine），一条按语拆成「引句＋分条＋结句」
+// 多行书写时，分条行不重复标记，故「无标 13」实为同一按的续行，非漏标。
 const fs = require('fs'), path = require('path');
 const dir = path.join(__dirname, 'data');
 const skip = /\.bak_|\.tmp$|\.bak$|\.orig$/;
@@ -15,17 +18,33 @@ for (const f of files) { try { new Function('window', fs.readFileSync(path.join(
 const GB = /〔([甲乙丙])〕|［[按校·]*[·，]?([甲乙丙])］/;
 
 const bookRows = [], chapRows = [];
+const contTotal = { 续: 0, 有效无: 0 };
+const contList = [], orphanList = [];
 for (const id of Object.keys(W.__BOOKS).sort()) {
   const b = W.__BOOKS[id];
   const g = { 甲: 0, 乙: 0, 丙: 0, 无: 0 };
   for (const c of (b.chapters || [])) {
     const cg = { 甲: 0, 乙: 0, 丙: 0, 无: 0 };
-    const all = [];
-    for (const p of (c.paras || [])) for (const n of (p.v || [])) all.push(n);
-    for (const cp of (c.couples || [])) for (const n of (cp.v || [])) all.push(n);
-    for (const n of all) {
-      const m = GB.exec(n);
-      if (m) { cg[m[1] || m[2]]++; g[m[1] || m[2]]++; } else { cg['无']++; g['无']++; }
+    const arrs = [];
+    for (const p of (c.paras || [])) if (p.v) arrs.push(p.v);
+    for (const cp of (c.couples || [])) if (cp.v) arrs.push(cp.v);
+    for (const arr of arrs) {
+      let prev = null;
+      for (const n of arr) {
+        const m = GB.exec(n);
+        if (m) {
+          const k = m[1] || m[2];
+          cg[k]++; g[k]++; prev = k;
+        } else if (prev) {
+          cg['无']++; g['无']++;
+          contTotal['续']++;
+          contList.push({ book: b.title, chap: c.title, grade: prev, head: n.slice(0, 40) });
+        } else {
+          cg['无']++; g['无']++;
+          contTotal['有效无']++;
+          orphanList.push({ book: b.title, chap: c.title, head: n.slice(0, 40) });
+        }
+      }
     }
     if (cg['甲'] + cg['乙'] + cg['丙'] + cg['无'] > 0) chapRows.push({ id, book: b.title, chap: c.title, g: cg });
   }
@@ -49,3 +68,14 @@ for (const r of chapRows.filter(x => x.g['丙'] >= 2).sort((a, b) => b.g['丙'] 
   console.log(`| ${r.book} | ${r.chap} | ${r.g['甲']} | ${r.g['乙']} | ${r.g['丙']} |`);
 }
 console.log('丙级篇数（≥1）：' + chapRows.filter(x => x.g['丙'] >= 1).length);
+
+console.log('\n续行与有效无标：');
+console.log(`续行 ${contTotal['续']} 行（承前标记，同属一条按）；有效无标（段首即无标）${contTotal['有效无']} 条`);
+if (contList.length) {
+  console.log('续行明细：');
+  for (const r of contList) console.log(`| ${r.book} | ${r.chap} | 承${r.grade} | ${r.head}… |`);
+}
+if (orphanList.length) {
+  console.log('有效无标明细：');
+  for (const r of orphanList) console.log(`| ${r.book} | ${r.chap} | ${r.head}… |`);
+}
