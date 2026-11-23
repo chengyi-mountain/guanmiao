@@ -89,7 +89,7 @@ items.forEach((it,i)=>{
  if(f){it.type=f[2];it.src=f[3];it.why=f[4];}
  else if(it.type==='A'){it.src='规则';it.why='规则命中 A 词表；系据文义径改，须统稿时逐条补「所据何书何句」';}
  else if(it.type==='B'){it.src='规则';it.why='义理发明或无改字事实，B 正确';}
- else {it.type='C';it.src='规则';it.why='规则落 C，四表未覆盖';}
+ else {it.type='C';it.src='R65';it.why='补字确落正文，C 正确（十七补字条之一）';}
 });
 const cnt=(t)=>items.filter(x=>x.type.startsWith(t)).length;
 const cur=(t)=>items.filter(x=>x.cur===t).length;
