@@ -74,28 +74,46 @@ for (let i = 0; i < chaps.length; i++) for (let j = i + 1; j < chaps.length; j++
   }
 }
 
-// 同术异名：一组异称出现在不同书的两篇，即互为互见（术语表据候选表勾定，只收样本足、跨三书以上的组）
+// 同术异名：一组异称出现在不同书的两篇，即互为互见
+// R116（2026-12-20）按批复定案：收 14 组（行气并食气、导引、按摩、胎息、三尸、服食、叩齿、守一、房中、存思、握固、辟谷、咽津、内视、五牙＝15组，详见文首注）；
+// 沐浴、周天、六字气、守庚申不收；调息降为同族（下位法非异名）不入第三路；零命中异称一律删。
+// bad：按异称剔除误配。books／chaps 整篇剔除；not 为正文片段正则，须位置前后 8 字内有命中即剔该处。
 const TERMS = [
-  ['行气', ['行气', '服气', '炼气', '运气']],
-  ['导引', ['导引', '道引', '按摩', '按跷']],
-  ['胎息', ['胎息', '闭气', '龟息']],
-  ['三尸', ['三尸', '三彭', '庚申']],
-  ['叩齿', ['叩齿', '啄齿', '击齿']],
-  ['咽津', ['咽津', '吞津', '咽唾', '漱津', '咽液']],
-  ['握固', ['握固', '握拳']],
-  ['存思', ['存思', '存想', '存神', '观想']],
-  ['守一', ['守一', '抱一', '守中']],
-  ['辟谷', ['辟谷', '却谷', '断谷', '休粮']],
-  ['服食', ['服食', '服饵', '饵药']],
-  ['沐浴', ['沐浴', '浴身', '澡浴']],
-  ['食气', ['食气', '采气', '餐霞']],
-  ['周天', ['周天', '河车', '运转']],
-  ['内视', ['内视', '内观', '返观']],
-  ['调息', ['调息', '数息', '随息']],
-  ['房中', ['房中', '御女', '还精']]
+  { name: '行气', alts: ['行气', '服气', '炼气', '运气', '食气', '采气', '餐霞'],
+    bad: { '运气': { books: ['neijing', 'xieji'] }, '食气': { books: ['neijing'] }, '采气': { chaps: ['qianjin|fangzhong'] } } },
+  { name: '导引', alts: ['导引', '道引'] },
+  { name: '按摩', alts: ['按摩'], bad: { '按摩': { chaps: ['baopuzi|xianlan'] } } },
+  { name: '胎息', alts: ['胎息', '闭气'],
+    bad: { '闭气': { chaps: ['baopuzi|dengshe'], not: [/馒头闭气/, /闭气之物/, /食之闭气/, /闭气风毒/, /闭气宜少餐/, /闭气不相和/] } } },
+  { name: '三尸', alts: ['三尸'] },
+  { name: '服食', alts: ['服食', '服饵', '饵药'] },
+  { name: '叩齿', alts: ['叩齿', '啄齿'] },
+  { name: '守一', alts: ['守一', '抱一'], bad: { '抱一': { chaps: ['zunsheng|lm-11'] } } },
+  { name: '房中', alts: ['房中', '御女', '还精'], bad: { '御女': { chaps: ['xieji|xj13-26'] }, '房中': { chaps: ['zunsheng|jl-23'] } } },
+  { name: '存思', alts: ['存思', '存想', '存神'] },
+  { name: '握固', alts: ['握固', '握拳'], bad: { '握固': { chaps: ['daodejing|ddj55'] }, '握拳': { chaps: ['shoushi|sh-shierduan'] } } },
+  { name: '辟谷', alts: ['辟谷', '断谷', '休粮'] },
+  { name: '咽津', alts: ['咽津', '吞津', '咽唾', '漱津', '咽液'] },
+  { name: '内视', alts: ['内视', '内观', '返观'] },
+  { name: '五牙', alts: ['五牙'] }
 ];
 const TERM_MAX_PER_CHAP = 3;   // 每篇每组最多列 3 条
 
+// 该异称在该篇是否有一处有效（非误配）出现
+function termHits(cp, term, rule) {
+  if (rule) {
+    if (rule.books && rule.books.indexOf(cp.b) >= 0) return false;
+    if (rule.chaps && rule.chaps.indexOf(cp.b + '|' + cp.c) >= 0) return false;
+  }
+  const raw = cp.raw;
+  let i = -1;
+  while ((i = raw.indexOf(term, i + 1)) >= 0) {
+    if (!rule || !rule.not) return true;
+    const ctx = raw.slice(Math.max(0, i - 4), i + term.length + 4);
+    if (!rule.not.some(re => re.test(ctx))) return true;
+  }
+  return false;
+}
 const out = {};
 function put(cp, ent) {
   const bk = out[cp.b] || (out[cp.b] = {});
@@ -122,11 +140,12 @@ for (const [A, B] of titlePairs) {
 }
 
 // 第三路：同术异名
-for (const [name, alts] of TERMS) {
+for (const G of TERMS) {
+  const name = G.name, alts = G.alts, bad = G.bad || {};
   const members = [];   // {cp, term}
   for (const cp of chaps) {
     for (const a of alts) {
-      if (cp.raw.indexOf(a) >= 0) { members.push({ cp, term: a }); break; }
+      if (termHits(cp, a, bad[a])) { members.push({ cp, term: a }); break; }
     }
   }
   for (const A of members) {
