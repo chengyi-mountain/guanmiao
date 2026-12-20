@@ -1,5 +1,5 @@
 // 全量总测入口：node chk_all.js
-// 一次跑齐八道校验，任一失败或账目不一致即以非零退出码退出。
+// 一次跑齐九道校验，任一失败或账目不一致即以非零退出码退出。
 const { execFileSync } = require('child_process');
 const path = require('path');
 const cwd = __dirname;
@@ -12,6 +12,7 @@ const steps = [
   ['audit_grades.js', '全部标记都在校记开头'],
   ['chk_doc.js', '文档账目核对全部通过'],
   ['chk_front.js', '前端静态复核全部通过'],
+  ['chk_zongmu.js', '总目核对全部通过'],
 ];
 let fail = 0;
 const outs = {};
