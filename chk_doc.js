@@ -128,6 +128,20 @@ const nf = (x) => +String(x).replace(/,/g,'');
 say(!!qc && !!ql && nf(qc[1]) === htm.length && nf(ql[1]) === actLines,
   '前端自检 index.html 规模：文档 ' + (qc?qc[1]:'—') + ' 字符／' + (ql?ql[1]:'—') + ' 行，实测 ' + htm.length + ' 字符／' + actLines + ' 行');
 
+// 2f. README 现账句：抱朴子字数、道德经校记分级
+const rd = fs.readFileSync(path.join(cwd, 'README.md'), 'utf8');
+const nowOut = run('audit_now.js');
+const bz = nowOut.split('\n').find(l => l.startsWith('baopuzi'));
+const bzChr = bz ? +bz.trim().split(/\s+/)[4] : -1;
+const rb = rd.match(/校后 ([\d,]+) 字/);
+say(!!rb && +rb[1].replace(/,/g, '') === bzChr,
+  'README 抱朴子字数：文档 ' + (rb ? rb[1] : '未找到') + '，实测 ' + bzChr);
+const rg = rd.match(/全 81 章共 (\d+) 条校记\s*（甲 (\d+)／乙 (\d+)／丙 (\d+)；/);
+const gd = grade['道德经'];
+say(!!rg && !!gd && +rg[1] === gd.n && +rg[2] === gd.a && +rg[3] === gd.b && +rg[4] === gd.c,
+  'README 道德经校记：文档 ' + (rg ? rg[1] + '（甲' + rg[2] + '／乙' + rg[3] + '／丙' + rg[4] + '）' : '未找到')
+    + '，实测 ' + (gd ? gd.n + '（甲' + gd.a + '／乙' + gd.b + '／丙' + gd.c + '）' : '无'));
+
 // 3. 旧账数字残留扫描
 const stale = ['8,904', '8904', '8,923', '8923', '8,943', '8943', '甲 683', '甲683', '甲 702', '甲702', '甲 722', '甲722'];
 const docs = ['README.md', '校勘说明.md', '校记分级说明.md', '项目现状.md', '总目.md', '前端自检.md', 'check_ui.js'];
