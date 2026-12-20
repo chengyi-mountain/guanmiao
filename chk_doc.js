@@ -180,6 +180,23 @@ for (const l of zj) {
     if (b) { cur.sum += +b[1].replace(/,/g, ''); cur.bullets++; }
   }
 }
+// 2i. 义理清单条数与互见条数：脚本实算 ↔ 文档所记
+(() => {
+  const yl = run('q_yili3.js').match(/条数=(\d+)/);
+  const ylt = fs.readFileSync(path.join(cwd, '义理141条分型统稿表.md'), 'utf8');
+  const ylDoc = ylt.match(/现测（2026-12-20 复核）：含义理词且不含版本证据者 \*\*(\d+) 条\*\*(（现行型 A (\d+)／B (\d+)／C (\d+)）)?/);
+  const ylRow = ylt.match(/现行（q_yili3 现测，2026-12-20） \| (\d+) \| (\d+) \| (\d+) \|/);
+  say(!!yl && !!ylDoc && +yl[1] === +ylDoc[1] && !!ylRow && +ylRow[1] + +ylRow[2] + +ylRow[3] === +yl[1],
+    '义理清单条数：脚本 ' + (yl ? yl[1] : '—') + '，表所述 ' + (ylDoc ? ylDoc[1] : '未找到') + '，汇总行 ' + (ylRow ? ylRow.slice(1, 4).join('/') : '未找到'));
+
+  const HJ2 = (() => { const W = {}; new Function('window', fs.readFileSync(path.join(cwd, 'data', 'hujian.js'), 'utf8'))(W); return W.__HUJIAN || {}; })();
+  let hjPian = 0, hjN = 0; const hjK = {};
+  for (const b in HJ2) for (const c in HJ2[b]) { hjPian++; for (const e of HJ2[b][c]) { hjN++; hjK[e.k] = (hjK[e.k] || 0) + 1; } }
+  const hjDoc = fs.readFileSync(path.join(cwd, '互见17组取舍建议.md'), 'utf8').match(/实算 \*\*(\d+) 篇／([\d,]+) 条\*\*（引 (\d+)／术 ([\d,]+)／题 (\d+)）/);
+  say(!!hjDoc && +hjDoc[1] === hjPian && +hjDoc[2].replace(/,/g, '') === hjN && +hjDoc[3] === hjK['引'] && +hjDoc[4].replace(/,/g, '') === hjK['术'] && +hjDoc[5] === hjK['题'],
+    '互见索引：脚本 ' + hjPian + ' 篇／' + hjN + ' 条（引' + hjK['引'] + '／术' + hjK['术'] + '／题' + hjK['题'] + '），文档 ' + (hjDoc ? hjDoc.slice(1, 6).join('／') : '未找到'));
+})();
+
 // 3. 旧账数字残留扫描
 const stale = ['8,904', '8904', '8,923', '8923', '8,943', '8943', '甲 683', '甲683', '甲 702', '甲702', '甲 722', '甲722'];
 const docs = ['README.md', '校勘说明.md', '校记分级说明.md', '项目现状.md', '总目.md', '前端自检.md', 'check_ui.js'];
