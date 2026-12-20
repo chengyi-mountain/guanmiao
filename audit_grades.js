@@ -27,7 +27,7 @@ for (const id of Object.keys(W.__BOOKS).sort()) {
       for (const n of (p.v || [])) {
         const m = String(n).match(M);
         if (!m) continue;
-        if (START.test(n)) { cnt.vStart += 1; if (m.length > 1) cnt.vMid += m.length - 1; }
+        if (START.test(n)) { cnt.vStart += 1; if (m.length > 1) { let extra = 0; let mm; M.lastIndex = 0; while ((mm = M.exec(n))) { if (mm.index === 0) continue; const prev = n.slice(Math.max(0, mm.index - 2), mm.index); if (/由$/.test(prev)) continue; extra++; } cnt.vMid += extra; } }
         else cnt.vMid += m.length;
       }
     }
@@ -37,7 +37,7 @@ for (const id of Object.keys(W.__BOOKS).sort()) {
       for (const n of (cp.v || [])) {
         const m = String(n).match(M);
         if (!m) continue;
-        if (START.test(n)) { cnt.vStart += 1; if (m.length > 1) cnt.vMid += m.length - 1; }
+        if (START.test(n)) { cnt.vStart += 1; if (m.length > 1) { let extra = 0; let mm; M.lastIndex = 0; while ((mm = M.exec(n))) { if (mm.index === 0) continue; const prev = n.slice(Math.max(0, mm.index - 2), mm.index); if (/由$/.test(prev)) continue; extra++; } cnt.vMid += extra; } }
         else cnt.vMid += m.length;
       }
     }
