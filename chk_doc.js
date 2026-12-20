@@ -21,6 +21,16 @@ for (const l of gradeOut.split('\n')) {
   if (m) grade[m[1].trim()] = { a: +m[2], b: +m[3], c: +m[4], u: +m[5], n: +m[6] };
 }
 
+const DATA = (() => {
+  const dir = path.join(cwd, 'data'), skip = /\.bak_|\.tmp$|\.bak$|\.backup$|\.orig$/;
+  const all = fs.readdirSync(dir).filter(f => f.endsWith('.js') && !skip.test(f));
+  const base = all.filter(f => !/-\d+\.js$/.test(f));
+  const ch = all.filter(f => /-\d+\.js$/.test(f)).sort((a, b) => +a.match(/-(\d+)\.js$/)[1] - +b.match(/-(\d+)\.js$/)[1]);
+  const W = {};
+  for (const f of base.concat(ch)) { try { new Function('window', fs.readFileSync(path.join(dir, f), 'utf8'))(W); } catch (e) {} }
+  return W.__BOOKS || {};
+})();
+
 // —— 中文书名对照（与《校勘说明.md》表头、q_grade 表头逐一对齐）——
 const NAME = {
   遵生八笺: 'zunsheng', '黄帝内经·素问': 'neijing', '黄帝内经（素问）': 'neijing', 协纪辨方书: 'xieji',
@@ -133,15 +143,43 @@ const rd = fs.readFileSync(path.join(cwd, 'README.md'), 'utf8');
 const nowOut = run('audit_now.js');
 const bz = nowOut.split('\n').find(l => l.startsWith('baopuzi'));
 const bzChr = bz ? +bz.trim().split(/\s+/)[4] : -1;
+const bzCP = Array.from(JSON.stringify(DATA.baopuzi)).length > 0 ? DATA.baopuzi.chapters.reduce((a, c) => a + (c.paras || []).reduce((x, p) => x + Array.from(p.t || '').length, 0) + (c.couples || []).reduce((x, q) => x + Array.from(q.w || '').length, 0), 0) : -1;
 const rb = rd.match(/校后 ([\d,]+) 字/);
-say(!!rb && +rb[1].replace(/,/g, '') === bzChr,
-  'README 抱朴子字数：文档 ' + (rb ? rb[1] : '未找到') + '，实测 ' + bzChr);
+say(!!rb && +rb[1].replace(/,/g, '') === bzCP,
+  'README 抱朴子字数（码点计）：文档 ' + (rb ? rb[1] : '未找到') + '，实测 ' + bzCP);
 const rg = rd.match(/全 81 章共 (\d+) 条校记\s*（甲 (\d+)／乙 (\d+)／丙 (\d+)；/);
 const gd = grade['道德经'];
 say(!!rg && !!gd && +rg[1] === gd.n && +rg[2] === gd.a && +rg[3] === gd.b && +rg[4] === gd.c,
   'README 道德经校记：文档 ' + (rg ? rg[1] + '（甲' + rg[2] + '／乙' + rg[3] + '／丙' + rg[4] + '）' : '未找到')
     + '，实测 ' + (gd ? gd.n + '（甲' + gd.a + '／乙' + gd.b + '／丙' + gd.c + '）' : '无'));
 
+// 2g. 《总目》逐书：头行字数／校记数（码点计）＋ 篇目字数和 ＝ 头行字数
+const cpLen = (x) => Array.from(x || '').length;
+const chapChars = (c) => (c.paras || []).reduce((a, p) => a + cpLen(p.t), 0) + (c.couples || []).reduce((a, x) => a + cpLen(x.w), 0);
+const byTitle = {}; for (const id in DATA) byTitle[DATA[id].title] = DATA[id];
+const ZJNAME = { 阴符经: '黄帝阴符经', 清静经: '太上老君说常清静经' };
+const zj = fs.readFileSync(path.join(cwd, '总目.md'), 'utf8').split('\n');
+let cur = null, zjBad = 0, zjBooks = 0;
+for (const l of zj) {
+  const h = l.match(/^\*\*\d+\.\s*(.+?)\*\*｜.*?　(\d+)\s*[篇章卷目]\s*／\s*([\d,]+)\s*字\s*／\s*校记\s*([\d,]+)\s*条/);
+  if (h) {
+    const t = h[1].trim(), d = byTitle[ZJNAME[t] || t];
+    cur = d ? { d, sum: 0, bullets: 0 } : null;
+    if (d) {
+      zjBooks++;
+      let chr = 0, n = 0;
+      for (const c of d.chapters) { chr += chapChars(c); for (const p of [...(c.paras || []), ...(c.couples || [])]) if (p.v) n += p.v.length; }
+      const okH = +h[3].replace(/,/g, '') === chr && +h[4].replace(/,/g, '') === n;
+      say(okH, '总目·' + t + '：头行 ' + h[3] + ' 字／' + h[4] + ' 校，实测 ' + chr + ' 字／' + n + ' 校');
+      if (!okH) zjBad++;
+    } else { say(false, '总目·' + t + '：数据中无此书'); zjBad++; }
+    continue;
+  }
+  if (cur) {
+    const b = l.match(/^-\s*\d+\.\s*.+?　([\d,]+)\s*字/);
+    if (b) { cur.sum += +b[1].replace(/,/g, ''); cur.bullets++; }
+  }
+}
 // 3. 旧账数字残留扫描
 const stale = ['8,904', '8904', '8,923', '8923', '8,943', '8943', '甲 683', '甲683', '甲 702', '甲702', '甲 722', '甲722'];
 const docs = ['README.md', '校勘说明.md', '校记分级说明.md', '项目现状.md', '总目.md', '前端自检.md', 'check_ui.js'];
