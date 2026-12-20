@@ -1,6 +1,7 @@
 // 总目核对：node chk_zongmu.js
 // 1) 31 条书头行：篇数／字数（码点计）／校记条数 三项与 data 实算比对；
-// 2) 篇行：凡「- N. 篇名　〔段〕　字数」且字数为阿拉伯数字者，逐行比对篇文字数（751 行）；
+// 2) 篇行：凡「- N. 篇名　〔段〕　字数」者，逐行按序比对篇名与篇文字数（942 行）；
+//    篇名归一后须相等，或总目用节名而数据名为其延伸（协纪「十干」对「十干　十二支　十二律　二十八舍」两例，记此豁免）；
 // 汉字数字篇行（协纪辨方书等）由 num() 解析后同样比对；解析器只支持整数、无小数、无「约」字。
 const fs = require('fs');
 const path = require('path');
@@ -33,6 +34,9 @@ const byTitle = {}; for (const id in B) byTitle[B[id].title] = id;
 const bodyOf = c => (c.couples ? c.couples.map(x => x.w).join('') : (c.paras ? c.paras.map(p => p.t || '').join('') : (c.t || '')));
 const vOf = c => (c.couples ? c.couples.flatMap(x => x.v || []) : (c.paras ? c.paras.flatMap(p => p.v || []) : (c.v || [])));
 
+// 篇名归一：抹去「第N章」「章」与书名点、空位，使「道可道章（第1章）」与「第1章 道可道」同类可比
+const nrm = s => String(s).replace(/第[0-9〇一二三四五六七八九十百千]+章/g, '').replace(/第[0-9〇一二三四五六七八九十百千]+$/, '').replace(/[（(]\s*[)）]/g, '').replace(/[\s　·]/g, '').replace(/章$/, '').trim();
+const titleOk = (docN, realT) => nrm(docN) === nrm(realT) || nrm(realT).startsWith(nrm(docN));
 let book = null, idx = 0, rows = 0, head = 0, fail = 0;
 for (const l of md) {
   const h = l.match(/\*\*(\d+)\. ([^*]+)\*\*｜.*?([\d,]+) (篇|目|章)／([\d,]+) 字／校记 ([\d,]+) 条/);
@@ -63,6 +67,8 @@ for (const l of md) {
   rows++;
   const c = B[book].chapters[idx];
   if (!c) { console.log('FAIL 篇行超出 ' + book + ' 第' + (idx + 1)); fail++; continue; }
+  const nm = l.match(/^- \d+\. (.*?)(?:　|$)/)[1].trim();
+  if (!titleOk(nm, c.title)) { console.log('FAIL 篇名 ' + book + ' 第' + (idx + 1) + '篇 总目「' + nm + '」实「' + c.title + '」'); fail++; }
   if (wm) {
     const doc = num(wm[1]), real = cp(bodyOf(c));
     if (Number.isNaN(doc)) { console.log('FAIL 篇行字数无法解析 ' + book + ' 「' + wm[1] + '」'); fail++; }
