@@ -103,6 +103,21 @@ const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 say(html.includes('覆盖 ' + fmt(hjP) + ' 篇、' + fmt(hjN) + ' 条') && html.includes('同术异名」三路'),
   'index.html 互见空态文案：实算 ' + hjP + ' 篇／' + hjN + ' 条，' + (html.includes('覆盖 ' + fmt(hjP) + ' 篇、' + fmt(hjN) + ' 条') ? '一致' : '不一致'));
 
+// 2d. 《总目.md》合计行与口径说明的现账数字
+const zong = fs.readFileSync(path.join(cwd, '总目.md'), 'utf8');
+const zt = zong.match(/合计：已备 (\d+) 部／([\d,]+) 篇／([\d,]+) 段／([\d,]+) 字／校记 ([\d,]+) 条/);
+const akt = fs.readFileSync(path.join(cwd, 'audit_now.js'), 'utf8'); void akt;
+const audAll = audOut.match(/合计 篇(\d+) 段(\d+) 校(\d+) 字数(\d+)/);
+if (!zt || !audAll) say(false, '总目合计行或 audit_now 合计行解析失败');
+else {
+  const num = (x) => +String(x).replace(/,/g, '');
+  say(num(zt[2]) === +audAll[1] && num(zt[3]) === +audAll[2] && num(zt[4]) === +audAll[4] && num(zt[5]) === +audAll[3],
+    '总目合计行：文档 ' + zt.slice(1).join('／') + '，实测 ' + audAll.slice(1).join('／'));
+  const zm = zong.match(/现账一律以 `chk_book\.js`（.*?校 ([\d,]+)）与 `audit_now\.js`（字数 ([\d,]+)）/);
+  say(!!zm && num(zm[1]) === +audAll[3] && num(zm[2]) === +audAll[4],
+    '总目口径说明现账：' + (zm ? zm[1] + ' 校／' + zm[2] + ' 字' : '未找到现账句') + '，实测 ' + audAll[3] + '／' + audAll[4]);
+}
+
 // 3. 旧账数字残留扫描
 const stale = ['8,904', '8904', '8,923', '8923', '8,943', '8943', '甲 683', '甲683', '甲 702', '甲702', '甲 722', '甲722'];
 const docs = ['README.md', '校勘说明.md', '校记分级说明.md', '项目现状.md', '总目.md', '前端自检.md', 'check_ui.js'];
