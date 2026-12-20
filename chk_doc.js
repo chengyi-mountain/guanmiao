@@ -1,0 +1,92 @@
+// 文档账目一致性核对：node chk_doc.js
+// 把《校勘说明.md》底本表、《校记分级说明.md》分级表与现场数据逐行比对，
+// 并扫各文档是否残留旧账数字。任一处不符即非零退出。
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const cwd = __dirname;
+const run = (s) => execFileSync(process.execPath, [path.join(cwd, s)], { cwd, encoding: 'utf8', maxBuffer: 1 << 26 });
+
+// —— 现场数据 ——
+const bookOut = run('chk_book.js');
+const act = {};
+for (const l of bookOut.split('\n')) {
+  const m = l.match(/^(\S+)\s+篇\s*(\d+)\s+段\s*(\d+)\s+校\s*(\d+)\s+甲(\d+)\s+乙(\d+)\s+丙(\d+)\s+无标(\d+)/);
+  if (m) act[m[1]] = { p: +m[2], s: +m[3], n: +m[4], a: +m[5], b: +m[6], c: +m[7], u: +m[8] };
+}
+const gradeOut = run('q_grade.js');
+const grade = {};
+for (const l of gradeOut.split('\n')) {
+  const m = l.match(/^\| ([^|]+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$/);
+  if (m) grade[m[1].trim()] = { a: +m[2], b: +m[3], c: +m[4], u: +m[5], n: +m[6] };
+}
+
+// —— 中文书名对照（与《校勘说明.md》表头、q_grade 表头逐一对齐）——
+const NAME = {
+  遵生八笺: 'zunsheng', '黄帝内经·素问': 'neijing', '黄帝内经（素问）': 'neijing', 协纪辨方书: 'xieji',
+  '黄帝内经·灵枢': 'lingshu', 老老恒言: 'laolao', 抱朴子: 'baopuzi', 寿世青编: 'shoushi',
+  五行大义: 'wuxingdayi', 周易: 'zhouyi', 黄庭经: 'huangting', '千金方·养性': 'qianjin',
+  悟真篇: 'wuzhen', 养老奉亲书: 'yanglao', 周易参同契: 'kantongqi', 钟吕传道集: 'zhonglv',
+  养性延命录: 'yangxing', 道藏短经选读: 'xuandu', 太乙金华宗旨: 'taiyi', 服气精义论: 'fuqi',
+  易筋经: 'yijinjing', 八段锦: 'baduanjin', 坐忘论: 'zuowang', 八部金刚功: 'jingang',
+  清静经: 'qingjing', '太上老君说常清静经': 'qingjing', 五禽戏: 'wuqinxi',
+  '道法会元（选录）': 'daofahuiyuan', 天隐子: 'tianyinzi', 黄帝阴符经: 'yinfujing',
+  赤凤髓: 'chifeng', 百字碑: 'baiziming', 道德经: 'daodejing',
+};
+
+let fail = 0;
+const say = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fail++; };
+
+// 1. 《校勘说明.md》底本表：书｜篇｜段｜校
+const kan = fs.readFileSync(path.join(cwd, '校勘说明.md'), 'utf8').split('\n');
+let rows = 0;
+for (const l of kan) {
+  const m = l.match(/^\| ([^|]+) \| (\d+) \| (\d+) \| (\d+) \|/);
+  if (!m || m[1] === '书' || /合计/.test(m[1])) continue;
+  const id = NAME[m[1].trim()];
+  if (!id || !act[id]) continue; // 表内深节的小表不计
+  rows++;
+  const a = act[id];
+  const ok = (+m[2] === a.p && +m[3] === a.s && +m[4] === a.n);
+  say(ok, '校勘说明底本表 ' + m[1].trim() + '：文档 ' + m[2] + '／' + m[3] + '／' + m[4] + '，实测 ' + a.p + '／' + a.s + '／' + a.n);
+}
+
+// 2. 《校记分级说明.md》分级表：书｜甲｜乙｜丙｜无标｜合计
+const gradeDoc = fs.readFileSync(path.join(cwd, '校记分级说明.md'), 'utf8').split('\n');
+let grows = 0;
+for (const l of gradeDoc) {
+  const m = l.match(/^\| ([^|]+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$/);
+  if (!m || /合计/.test(m[1])) continue;
+  const key = m[1].trim();
+  const alias = { '黄帝内经（素问）': '黄帝内经' };
+  const g = grade[key] || grade[alias[key] || ''];
+  const shown = key;
+  if (!g) { say(false, '校记分级说明分级表：表内书「' + shown + '」在 q_grade 输出中找不到'); continue; }
+  grows++;
+  const ok = [+m[2], +m[3], +m[4], +m[5], +m[6]].join() === [g.a, g.b, g.c, g.u, g.n].join();
+  say(ok, '校记分级说明 ' + shown + '：文档 ' + [m[2], m[3], m[4], m[5], m[6]].join('／') + '，实测 ' + [g.a, g.b, g.c, g.u, g.n].join('／'));
+}
+
+// 3. 旧账数字残留扫描
+const stale = ['8,904', '8904', '8,923', '8923', '8,943', '8943', '甲 683', '甲683', '甲 702', '甲702', '甲 722', '甲722'];
+const docs = ['README.md', '校勘说明.md', '校记分级说明.md', '项目现状.md', '总目.md', '前端自检.md', 'check_ui.js'];
+let hits = [];
+for (const d of docs) {
+  if (!fs.existsSync(path.join(cwd, d))) continue;
+  const txt = fs.readFileSync(path.join(cwd, d), 'utf8');
+  for (const s of stale) {
+    // 允许出现在「XX→8,964」这类历史演进叙述里：只看不含「→」「→」前后的
+    let idx = -1;
+    while ((idx = txt.indexOf(s, idx + 1)) !== -1) {
+      const before = txt.slice(Math.max(0, idx - 12), idx);
+      const after = txt.slice(idx + s.length, idx + s.length + 12);
+      if (/→|->|至|由/.test(before) || /→|->/.test(after)) continue;
+      hits.push(d + ' 含旧账「' + s + '」：…' + before + s + after.replace(/\n/g, ' ') + '…');
+    }
+  }
+}
+say(hits.length === 0, hits.length ? '旧账数字残留 ' + hits.length + ' 处\n  ' + hits.slice(0, 8).join('\n  ') : '无旧账数字残留');
+
+console.log('（另核 ' + rows + ' 行底本表、' + grows + ' 行分级表）');
+console.log(fail ? '文档账目核对未通过（' + fail + ' 项）' : '文档账目核对全部通过');
+process.exit(fail ? 1 : 0);

@@ -1,5 +1,5 @@
 // 全量总测入口：node chk_all.js
-// 一次跑齐六道校验，任一失败或账目不一致即以非零退出码退出。
+// 一次跑齐七道校验，任一失败或账目不一致即以非零退出码退出。
 const { execFileSync } = require('child_process');
 const path = require('path');
 const cwd = __dirname;
@@ -10,6 +10,7 @@ const steps = [
   ['word_audit.js', '不符 0 章'],
   ['q_grade.js', ''],
   ['audit_grades.js', '全部标记都在校记开头'],
+  ['chk_doc.js', '文档账目核对全部通过'],
 ];
 let fail = 0;
 const outs = {};
@@ -17,7 +18,7 @@ for (const [script, need] of steps) {
   try {
     const out = execFileSync(process.execPath, [path.join(cwd, script)], { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     outs[script] = out;
-    const lines = out.trim().split('\n'); let last = lines.slice(-1)[0]; if (script === 'q_grade.js') { const t = lines.filter(x => x.startsWith('合计')); if (t.length) last = t[t.length-1]; } if (script === 'audit_grades.js') { const t = lines.filter(x => x.includes('字段落点')); if (t.length) last = t[0]; }
+    const lines = out.trim().split('\n'); let last = lines.slice(-1)[0]; if (script === 'chk_doc.js') last = lines.filter(x => x.startsWith('文档账目核对'))[0] || last; if (script === 'q_grade.js') { const t = lines.filter(x => x.startsWith('合计')); if (t.length) last = t[t.length-1]; } if (script === 'audit_grades.js') { const t = lines.filter(x => x.includes('字段落点')); if (t.length) last = t[0]; }
     const ok = !need || out.includes(need);
     console.log((ok ? 'PASS ' : 'FAIL ') + script.padEnd(16) + (ok ? last : '未见「' + need + '」'));
     if (!ok) fail++;
