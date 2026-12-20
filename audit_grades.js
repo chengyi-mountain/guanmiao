@@ -45,8 +45,26 @@ for (const id of Object.keys(W.__BOOKS).sort()) {
   for (const k of Object.keys(cnt)) total[k] += cnt[k];
   if (cnt.t || cnt.g || cnt.lead || cnt.vMid) bad.push([id, cnt]);
 }
+// 无标续行核：不带等级标记的校记条目，若其所在 v 数组此前已有带标记条目，即为前条之续行（如 ①…⑪ 分条罗列），不算漏标
+let unmarkedAll = 0; const unmarkedHead = [];
+for (const id of Object.keys(W.__BOOKS).sort()) {
+  for (const c of W.__BOOKS[id].chapters || []) {
+    for (const p of (c.paras || []).concat(c.couples || [])) {
+      const v = p.v || []; let seenTag = false;
+      for (const n of v) {
+        if (START.test(n)) { seenTag = true; continue; }
+        if (!M.test(n)) { unmarkedAll++; if (!seenTag) unmarkedHead.push(id + '/' + c.id + '：' + String(n).slice(0, 40)); }
+        M.lastIndex = 0;
+      }
+    }
+  }
+}
+console.log('无标条目 ' + unmarkedAll + ' 条，其中无前条可承（真漏标）' + unmarkedHead.length + ' 条');
+for (const x of unmarkedHead) console.log('  漏标 ' + x);
+
 console.log('字段落点：正文 t ' + total.t + '／白话 g ' + total.g + '／导读 ' + total.lead + '／校记开头 ' + total.vStart + '／校记中段 ' + total.vMid);
 if (bad.length) {
   console.log('--- 需要修的书 ---');
   for (const [id, c] of bad) console.log(id.padEnd(14) + ' t' + c.t + ' g' + c.g + ' lead' + c.lead + ' vMid' + c.vMid + ' vStart' + c.vStart);
 } else console.log('全部标记都在校记开头，无污染');
+if (unmarkedHead.length) process.exitCode = 1;
