@@ -118,6 +118,16 @@ else {
     '总目口径说明现账：' + (zm ? zm[1] + ' 校／' + zm[2] + ' 字' : '未找到现账句') + '，实测 ' + audAll[3] + '／' + audAll[4]);
 }
 
+// 2e. 《前端自检.md》所记 index.html 规模（字符／行）
+const qd = fs.readFileSync(path.join(cwd, '前端自检.md'), 'utf8');
+const htm = fs.readFileSync(path.join(cwd, 'index.html'), 'utf8');
+const qc = qd.match(/`index\.html`\s*\*\*(\d[\d,]*)\*\* 字符/);
+const ql = qd.match(/字符，\*\*(\d[\d,]*)\*\* 行/);
+const actLines = htm.replace(/\n$/, '').split('\n').length;
+const nf = (x) => +String(x).replace(/,/g,'');
+say(!!qc && !!ql && nf(qc[1]) === htm.length && nf(ql[1]) === actLines,
+  '前端自检 index.html 规模：文档 ' + (qc?qc[1]:'—') + ' 字符／' + (ql?ql[1]:'—') + ' 行，实测 ' + htm.length + ' 字符／' + actLines + ' 行');
+
 // 3. 旧账数字残留扫描
 const stale = ['8,904', '8904', '8,923', '8923', '8,943', '8943', '甲 683', '甲683', '甲 702', '甲702', '甲 722', '甲722'];
 const docs = ['README.md', '校勘说明.md', '校记分级说明.md', '项目现状.md', '总目.md', '前端自检.md', 'check_ui.js'];
