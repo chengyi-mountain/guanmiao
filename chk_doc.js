@@ -197,6 +197,22 @@ for (const l of zj) {
     '互见索引：脚本 ' + hjPian + ' 篇／' + hjN + ' 条（引' + hjK['引'] + '／术' + hjK['术'] + '／题' + hjK['题'] + '），文档 ' + (hjDoc ? hjDoc.slice(1, 6).join('／') : '未找到'));
 })();
 
+ // 2c. 《校勘说明_分批记录索引》表一至表三的行段：起行须是标题、上行须是标题或文末（表四为快照行号，不校）
+const idxTxt = fs.readFileSync(path.join(cwd, '校勘说明_分批记录索引.md'), 'utf8');
+const idxHead = idxTxt.split('## 表四')[0];
+const mdLines = fs.readFileSync(path.join(cwd, '校勘说明.md'), 'utf8').split('\n');
+let irows = 0, ibad = [];
+for (const l of idxHead.split('\n')) {
+  const m = l.match(/\| ([\d,]+)–([\d,]+) \| /);
+  if (!m) continue;
+  irows++;
+  const a = +m[1].replace(/,/g, ''), b = +m[2].replace(/,/g, '');
+  if (!/^#{2,4} /.test(mdLines[a - 1] || '')) ibad.push('起行 ' + a + ' 非标题：「' + (mdLines[a - 1] || '').slice(0, 24) + '」');
+  const after = mdLines[b] || '';
+  if (after.trim() && !/^#{2,4} /.test(after)) ibad.push('止行 ' + b + ' 次行非标题：「' + after.slice(0, 24) + '」');
+}
+say(ibad.length === 0, ibad.length ? '分批索引行号 ' + ibad.length + ' 处不对位\n  ' + ibad.slice(0, 6).join('\n  ') : '分批索引行号自洽（' + irows + ' 行：起行为标题、止行后接标题或文末）');
+
 // 3. 旧账数字残留扫描
 const stale = ['8,904', '8904', '8,923', '8923', '8,943', '8943', '甲 683', '甲683', '甲 702', '甲702', '甲 722', '甲722'];
 const docs = ['README.md', '校勘说明.md', '校记分级说明.md', '项目现状.md', '总目.md', '前端自检.md', 'check_ui.js'];
@@ -217,6 +233,6 @@ for (const d of docs) {
 }
 say(hits.length === 0, hits.length ? '旧账数字残留 ' + hits.length + ' 处\n  ' + hits.slice(0, 8).join('\n  ') : '无旧账数字残留');
 
-console.log('（另核 ' + rows + ' 行底本表、' + grows + ' 行分级表、' + trows + ' 行头十本表）');
+console.log('（另核 ' + rows + ' 行底本表、' + grows + ' 行分级表、' + trows + ' 行头十本表、' + irows + ' 行分批索引）');
 console.log(fail ? '文档账目核对未通过（' + fail + ' 项）' : '文档账目核对全部通过');
 process.exit(fail ? 1 : 0);
