@@ -30,6 +30,19 @@ T('BOOKS 表 31 本全部 ready', () => {
   const ids = (body.match(/id:"/g) || []).length;
   return ready === 31 && ids === 31;
 });
+T('BOOKS 所列数据文件全部在盘', () => {
+  const fs = require('fs'), path = require('path');
+  const seg = html.slice(html.indexOf('var BOOKS = ['));
+  const body = seg.slice(0, seg.indexOf('];'));
+  const lists = [...body.matchAll(/files?:\s*(\[[^\]]*\]|"[^"]+")/g)].map(m => m[1]);
+  const paths = [];
+  for (const l of lists) {
+    if (l.startsWith('[')) for (const m of l.matchAll(/"([^"]+)"/g)) paths.push(m[1]);
+    else paths.push(l.replace(/"/g, ''));
+  }
+  if (paths.length < 31) return false;
+  return paths.every(p => fs.existsSync(path.join(__dirname, p)));
+});
 T('无外链 CDN（零依赖）', () => !/src="https?:/.test(html) && !/href="https?:[^"]*\.css/.test(html));
 
 let fail = 0;
