@@ -196,6 +196,24 @@ for (const l of zj) {
   say(!!hjDoc && +hjDoc[1] === hjPian && +hjDoc[2].replace(/,/g, '') === hjN && +hjDoc[3] === hjK['引'] && +hjDoc[4].replace(/,/g, '') === hjK['术'] && +hjDoc[5] === hjK['题'],
     '互见索引：脚本 ' + hjPian + ' 篇／' + hjN + ' 条（引' + hjK['引'] + '／术' + hjK['术'] + '／题' + hjK['题'] + '），文档 ' + (hjDoc ? hjDoc.slice(1, 6).join('／') : '未找到'));
 })();
+// 2j. 义理口径差异表：数值行 A+B+C 须等于合计；140 行须标「算术存疑」，第三节须写出 17+91+33=141
+(() => {
+  const t = fs.readFileSync(path.join(cwd, '义理口径差异表.md'), 'utf8');
+  const rows = [];
+  for (const line of t.split('\n')) {
+    const m = line.match(/^\| \*\*(\d{3})\*\*[^|]*\|[^|]*\| (\d+) \| (\d+) \| (\d+) \| ([^|]+) \|/);
+    if (m) rows.push({ n: m[1], a: +m[2], b: +m[3], c: +m[4], t: m[5].trim() });
+  }
+  const bad = [];
+  for (const r of rows) {
+    if (/^\d+$/.test(r.t)) { if (r.a + r.b + r.c !== +r.t) bad.push(r.n + ' 加成 ' + (r.a + r.b + r.c) + ' 而合计作 ' + r.t); }
+    else if (!/算术存疑/.test(r.t)) bad.push(r.n + ' 合计作「' + r.t + '」既非数字亦未标算术存疑');
+  }
+  const has140 = rows.some(r => r.n === '140' && /算术存疑/.test(r.t));
+  const sec3 = /17＋91＋33＝\*\*141\*\*/.test(t);
+  say(rows.length === 4 && bad.length === 0 && has140 && sec3,
+    '义理口径差异表：' + rows.map(r => r.n + '＝' + (r.a + r.b + r.c)).join('／') + (bad.length ? '；问题 ' + bad.join('；') : ''));
+})();
 
  // 2d. 底本说明机读快照：`node q_base.js` 现输出须与《底本抽取_机读快照.txt》逐行相同（行尾标准化后）
 const qNow = execFileSync(process.execPath, [path.join(cwd, 'q_base.js')], { cwd, encoding: 'utf8', maxBuffer: 1 << 26 }).replace(/\r\n/g, '\n');
