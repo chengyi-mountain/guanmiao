@@ -67,6 +67,30 @@ for (const l of gradeDoc) {
   say(ok, '校记分级说明 ' + shown + '：文档 ' + [m[2], m[3], m[4], m[5], m[6]].join('／') + '，实测 ' + [g.a, g.b, g.c, g.u, g.n].join('／'));
 }
 
+// 2b. 《项目现状.md》头十本表（书 id｜篇｜段｜校｜字数）对 audit_now 实算，并核是否真正前十
+const audOut = run('audit_now.js');
+const aud = {};
+for (const l of audOut.split('\n')) {
+  const m = l.match(/^(\S+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+\d+\s+\d+/);
+  if (m && !/^id$/.test(m[1])) aud[m[1]] = { p: +m[2], s: +m[3], n: +m[4], w: +m[5] };
+}
+const top10 = Object.keys(aud).sort((x, y) => aud[y].n - aud[x].n || aud[y].w - aud[x].w).slice(0, 10);
+const xianzhuang = fs.readFileSync(path.join(cwd, '项目现状.md'), 'utf8').split('\n');
+let trows = 0, tids = [];
+for (const l of xianzhuang) {
+  const m = l.match(/^\| ([^|]+) (\S+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \|$/);
+  if (!m) continue;
+  const id = m[2];
+  if (!aud[id]) continue;
+  trows++; tids.push(id);
+  const a = aud[id];
+  const num = (x) => +x.replace(/,/g, '');
+  say(num(m[3]) === a.p && num(m[4]) === a.s && num(m[5]) === a.n && num(m[6]) === a.w,
+    '项目现状头十本 ' + id + '：文档 ' + [m[3], m[4], m[5], m[6]].join('／') + '，实测 ' + [a.p, a.s, a.n, a.w].join('／'));
+}
+say(trows === 10 && tids.slice().sort().join() === top10.slice().sort().join(),
+  '项目现状头十本：表内 ' + trows + ' 行，与实算前十 ' + (tids.slice().sort().join() === top10.slice().sort().join() ? '一致' : '不一致（实算前十：' + top10.join('、') + '）'));
+
 // 3. 旧账数字残留扫描
 const stale = ['8,904', '8904', '8,923', '8923', '8,943', '8943', '甲 683', '甲683', '甲 702', '甲702', '甲 722', '甲722'];
 const docs = ['README.md', '校勘说明.md', '校记分级说明.md', '项目现状.md', '总目.md', '前端自检.md', 'check_ui.js'];
@@ -87,6 +111,6 @@ for (const d of docs) {
 }
 say(hits.length === 0, hits.length ? '旧账数字残留 ' + hits.length + ' 处\n  ' + hits.slice(0, 8).join('\n  ') : '无旧账数字残留');
 
-console.log('（另核 ' + rows + ' 行底本表、' + grows + ' 行分级表）');
+console.log('（另核 ' + rows + ' 行底本表、' + grows + ' 行分级表、' + trows + ' 行头十本表）');
 console.log(fail ? '文档账目核对未通过（' + fail + ' 项）' : '文档账目核对全部通过');
 process.exit(fail ? 1 : 0);
