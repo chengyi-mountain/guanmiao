@@ -91,6 +91,18 @@ for (const l of xianzhuang) {
 say(trows === 10 && tids.slice().sort().join() === top10.slice().sort().join(),
   '项目现状头十本：表内 ' + trows + ' 行，与实算前十 ' + (tids.slice().sort().join() === top10.slice().sort().join() ? '一致' : '不一致（实算前十：' + top10.join('、') + '）'));
 
+// 2c. 互见索引：data/hujian.js 实算篇／条，对 index.html 空态文案
+const vm = require('vm');
+const hctx = { window: {} }; vm.createContext(hctx);
+vm.runInContext(fs.readFileSync(path.join(cwd, 'data/hujian.js'), 'utf8'), hctx);
+const HJ = hctx.window.__HUJIAN;
+let hjP = 0, hjN = 0;
+for (const b of Object.keys(HJ)) for (const c of Object.keys(HJ[b])) { hjP++; hjN += HJ[b][c].length; }
+const html = fs.readFileSync(path.join(cwd, 'index.html'), 'utf8');
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+say(html.includes('覆盖 ' + fmt(hjP) + ' 篇、' + fmt(hjN) + ' 条') && html.includes('同术异名」三路'),
+  'index.html 互见空态文案：实算 ' + hjP + ' 篇／' + hjN + ' 条，' + (html.includes('覆盖 ' + fmt(hjP) + ' 篇、' + fmt(hjN) + ' 条') ? '一致' : '不一致'));
+
 // 3. 旧账数字残留扫描
 const stale = ['8,904', '8904', '8,923', '8923', '8,943', '8943', '甲 683', '甲683', '甲 702', '甲702', '甲 722', '甲722'];
 const docs = ['README.md', '校勘说明.md', '校记分级说明.md', '项目现状.md', '总目.md', '前端自检.md', 'check_ui.js'];
