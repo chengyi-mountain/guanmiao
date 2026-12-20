@@ -78,6 +78,21 @@ for (const l of md) {
   }
   idx++;
 }
+// 3) index.html 的 BOOKS 表与 data 书元一致（id 一一对应；书名允许短名；kind 中 form 为界面分组标签，其余须同）
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const bseg = html.slice(html.indexOf('var BOOKS = ['), html.indexOf('];', html.indexOf('var BOOKS = [')));
+const ents = [...bseg.matchAll(/id:"([^"]+)",\s*title:"([^"]+)",[\s\S]*?kind:"([^"]+)"/g)];
+let metaBad = 0;
+if (ents.length !== 31 || !(31 === Object.keys(B).length)) { console.log('FAIL BOOKS 条目数 ' + ents.length + '／data 书数 ' + Object.keys(B).length); metaBad++; }
+for (const [, id, title, kind] of ents) {
+  const b = B[id];
+  if (!b) { console.log('FAIL BOOKS 有 data 无此书：' + id); metaBad++; continue; }
+  const dt = b.title || '';
+  if (!(dt === title || dt.includes(title))) { console.log('FAIL 书名 ' + id + ' 界面「' + title + '」数据「' + dt + '」'); metaBad++; }
+  if (kind !== 'form' && kind !== b.kind) { console.log('FAIL kind ' + id + ' 界面「' + kind + '」数据「' + b.kind + '」'); metaBad++; }
+}
+for (const id in B) if (!ents.some(e => e[1] === id)) { console.log('FAIL data 有书界面无：' + id); metaBad++; }
+console.log('书元核对：31 条 BOOKS ↔ data，失败 ' + metaBad + ' 项');
 console.log('书头行 ' + head + '/31 通过，篇行 ' + rows + ' 行比对，失败 ' + fail + ' 项');
-console.log(fail ? '总目核对未通过' : '总目核对全部通过');
-process.exit(fail ? 1 : 0);
+console.log((fail || metaBad) ? '总目核对未通过' : '总目核对全部通过');
+process.exit((fail || metaBad) ? 1 : 0);
