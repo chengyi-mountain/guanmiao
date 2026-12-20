@@ -197,6 +197,20 @@ for (const l of zj) {
     '互见索引：脚本 ' + hjPian + ' 篇／' + hjN + ' 条（引' + hjK['引'] + '／术' + hjK['术'] + '／题' + hjK['题'] + '），文档 ' + (hjDoc ? hjDoc.slice(1, 6).join('／') : '未找到'));
 })();
 
+ // 2d. 底本说明机读快照：`node q_base.js` 现输出须与《底本抽取_机读快照.txt》逐行相同（行尾标准化后）
+const qNow = execFileSync(process.execPath, [path.join(cwd, 'q_base.js')], { cwd, encoding: 'utf8', maxBuffer: 1 << 26 }).replace(/\r\n/g, '\n');
+const qSnap = fs.readFileSync(path.join(cwd, '底本抽取_机读快照.txt'), 'utf8').replace(/\r\n/g, '\n');
+const qLineNow = qNow.split('\n'), qLineSnap = qSnap.split('\n');
+let qbad = 0;
+if (qLineNow.length !== qLineSnap.length) qbad++;
+for (let i = 0; i < Math.min(qLineNow.length, qLineSnap.length); i++) {
+  if (qLineNow[i] !== qLineSnap[i]) {
+    if (qbad < 4) console.log('  底本快照第 ' + (i + 1) + ' 行不同：现「' + qLineNow[i].slice(0, 40) + '」 档「' + qLineSnap[i].slice(0, 40) + '」');
+    qbad++;
+  }
+}
+say(qbad === 0, qbad ? '底本说明快照与 data 不符 ' + qbad + ' 处（改过 base/refs 须重跑 node q_base.js > 底本抽取_机读快照.txt）' : '底本说明快照与 data 逐行一致（' + (qLineNow.length - 1) + ' 行）');
+
  // 2c. 《校勘说明_分批记录索引》表一至表三的行段：起行须是标题、上行须是标题或文末（表四为快照行号，不校）
 const idxTxt = fs.readFileSync(path.join(cwd, '校勘说明_分批记录索引.md'), 'utf8');
 const idxHead = idxTxt.split('## 表四')[0];
