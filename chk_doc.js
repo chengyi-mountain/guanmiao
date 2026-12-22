@@ -178,7 +178,7 @@ say(!!rg && !!gd && +rg[1] === gd.n && +rg[2] === gd.a && +rg[3] === gd.b && +rg
     'README 互见规模：文档 ' + (rm ? rm[1] + ' 篇／' + rm[2] + ' 条' : '未找到') + '，实测 ' + books + ' 书／' + pairs + ' 篇／' + items + ' 条');
 })();
 
-// 2n. 《前端自检》判级句（甲743／乙7,718／丙503＝8,964）对 grade 实算
+// 2n. 《前端自检》判级句（甲743／乙7,718／丙502＝8,963）对 grade 实算
 (() => {
   const soft = fs.readFileSync(path.join(cwd, '前端自检.md'), 'utf8');
   const sm = soft.match(/甲 (\d+)／乙 ([\d,]+)／丙 (\d+) = \*\*([\d,]+)\*\*/);
