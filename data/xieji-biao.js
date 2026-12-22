@@ -30,6 +30,7 @@ window.__XJ_BIAO = {
       "banxin": "欽定協紀辨方書　卷九",
       "banxin_ye": null,
       "banxin_note": "第 6 页右上存「卷九」；叶码待更清影像回填，不以扫描页号代叶码。",
+      "旁证": { "doc": "XJ9_金神格旁证注记.md", "status": "起例推算，未与影印逐格目验，不作格值；十格仍为待录" },
       "status": "sample",
       "rows": [
         { "axis": "甲", "cells": ["甲", "己", "寅", "未", "丑", null], "pending": ["金神"] },
