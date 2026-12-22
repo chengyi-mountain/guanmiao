@@ -153,6 +153,45 @@ say(!!rg && !!gd && +rg[1] === gd.n && +rg[2] === gd.a && +rg[3] === gd.b && +rg
   'README 道德经校记：文档 ' + (rg ? rg[1] + '（甲' + rg[2] + '／乙' + rg[3] + '／丙' + rg[4] + '）' : '未找到')
     + '，实测 ' + (gd ? gd.n + '（甲' + gd.a + '／乙' + gd.b + '／丙' + gd.c + '）' : '无'));
 
+// 2l. 《本地可证边界说明》§四 计数自洽（防「已结案项回流进须拍板」）
+(() => {
+  const bd = fs.readFileSync(path.join(cwd, '本地可证边界说明.md'), 'utf8');
+  const head = bd.match(/本表\*\*仍?共 (\d+) 项\*\*/) || bd.match(/本表\*\*[^*]*?共 (\d+) 项\*\*/);
+  const done = bd.match(/其中 \*\*(\d+) 项已拍定\*\*/);
+  const wait = bd.match(/\*\*(\d+) 项仍等件\*\*/);
+  const sec = (a, b) => { const m = bd.slice(a, b); return m; };
+  const i41 = bd.indexOf('### 4.1'), i42 = bd.indexOf('### 4.2'), i43 = bd.indexOf('### 4.3');
+  const rowsOf = (from, to) => bd.slice(from, to).split('\n').filter(l => /^\|/.test(l) && !/^\|\s*项\s*\|/.test(l) && !/^\|\s*编号\s*\|/.test(l) && !/^\|-/.test(l) && !/^\|\s*---/.test(l)).length;
+  const r41 = rowsOf(i41, i42), r42 = rowsOf(i42, i43);
+  const ok = !!head && !!done && !!wait && +done[1] + +wait[1] === +head[1] && r41 + r42 === +head[1] && r41 === +done[1] && r42 === +wait[1];
+  say(ok, '§四 计数：标称 ' + (head ? head[1] : '—') + ' 项，已拍定 ' + (done ? done[1] : '—') + '＋等件 ' + (wait ? wait[1] : '—')
+    + '，4.1 实列 ' + r41 + ' 行／4.2 实列 ' + r42 + ' 行' + (ok ? '' : ' ← 计数不自洽或已结案项回流'));
+})();
+
+// 2m. README 互见规模句（30 部书／404 篇／1,732 条）对 __HUJIAN 实算
+(() => {
+  const HJ3 = (() => { const W = {}; new Function('window', fs.readFileSync(path.join(cwd, 'data', 'hujian.js'), 'utf8'))(W); return W.__HUJIAN || {}; })();
+  let pairs = 0, items = 0; const books = Object.keys(HJ3).length;
+  for (const b in HJ3) for (const c in HJ3[b]) { pairs++; for (const e of HJ3[b][c]) items++; }
+  const rm = rd.match(/全库 (\d+) 篇 ([\d,]+) 条/);
+  say(!!rm && +rm[1] === pairs && +rm[2].replace(/,/g, '') === items,
+    'README 互见规模：文档 ' + (rm ? rm[1] + ' 篇／' + rm[2] + ' 条' : '未找到') + '，实测 ' + books + ' 书／' + pairs + ' 篇／' + items + ' 条');
+})();
+
+// 2n. 《前端自检》判级句（甲743／乙7,718／丙503＝8,964）对 grade 实算
+(() => {
+  const soft = fs.readFileSync(path.join(cwd, '前端自检.md'), 'utf8');
+  const sm = soft.match(/甲 (\d+)／乙 ([\d,]+)／丙 (\d+) = \*\*([\d,]+)\*\*/);
+  const nf3 = (x) => +String(x).replace(/,/g, '');
+  const totA = Object.values(grade).reduce((a, g) => a + g.a, 0);
+  const totB = Object.values(grade).reduce((a, g) => a + g.b, 0);
+  const totC = Object.values(grade).reduce((a, g) => a + g.c, 0);
+  const totN = Object.values(grade).reduce((a, g) => a + g.n, 0);
+  say(!!sm && +sm[1] === totA && nf3(sm[2]) === totB + 13 && +sm[3] === totC && nf3(sm[4]) === totN,
+    '前端自检判级：文档 ' + (sm ? sm[1] + '／' + sm[2] + '／' + sm[3] + '＝' + sm[4] : '未找到')
+      + '，实测 甲' + totA + '／乙' + (totB + 13) + '／丙' + totC + '＝' + totN);
+})();
+
 // 2g. 《总目》逐书：头行字数／校记数（码点计）＋ 篇目字数和 ＝ 头行字数
 const cpLen = (x) => Array.from(x || '').length;
 const chapChars = (c) => (c.paras || []).reduce((a, p) => a + cpLen(p.t), 0) + (c.couples || []).reduce((a, x) => a + cpLen(x.w), 0);
