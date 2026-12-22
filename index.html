@@ -246,6 +246,9 @@
     width:100%;border:1px solid var(--line);background:none;color:var(--ink);
     font:inherit;font-size:.86rem;padding:.5rem .6rem;border-radius:2px;letter-spacing:.04em;
   }
+  .prow{display:flex;gap:.5rem;align-items:stretch}
+  .prow .pinput{flex:1 1 auto;width:auto;min-width:0}
+  .prow .icon{flex:0 0 auto}
   .pres{font-size:.82rem;line-height:1.9;padding:.55rem 0;border-bottom:1px dashed var(--line);cursor:pointer}
   .pres .rk{color:var(--seal);font-size:.7rem;letter-spacing:.05em;margin-right:.35rem}
   .pres .sn{color:var(--ink-2)}
@@ -347,8 +350,11 @@
     <button class="icon" id="closeJump">收</button>
   </div>
   <div class="pbody">
-    <input class="pinput" id="jumpInput" type="number" min="1" inputmode="numeric"
-           placeholder="第几段（数字，回车即到）">
+    <div class="prow">
+      <input class="pinput" id="jumpInput" type="number" min="1" inputmode="numeric"
+             placeholder="第几段（点「到」即到）">
+      <button class="icon" id="jumpGo">到</button>
+    </div>
     <div class="pnone" id="jumpHint">全篇共 0 段</div>
   </div>
 </div>
@@ -806,7 +812,7 @@
   function paraNodes(){ return document.querySelectorAll("#reader .para, #reader .cp"); }
   function updateJumpHint(){
     var n = paraNodes().length, h = $("#jumpHint");
-    if (h) h.textContent = n ? ("全篇共 " + n + " 段。段号从 1 起，回车即到。") : "此篇无正文段。";
+    if (h) h.textContent = n ? ("全篇共 " + n + " 段。段号从 1 起，点「到」或回车即到。") : "此篇无正文段。";
   }
   function jumpToSeg(n){
     var nodes = paraNodes();
@@ -825,20 +831,27 @@
   var findScopeAll = false;
   function scanBook(bk, q, out, cap){
     (bk.chapters || []).forEach(function(ch){
+      function hit(pi, txt, kind){
+        if (out.length >= cap || txt == null) return;
+        var s = String(txt), i = s.indexOf(q);
+        if (i < 0) return;
+        out.push({
+          book: bk.id, bookTitle: bk.title || "", chap: ch.id, chapTitle: ch.title || "",
+          seg: pi + 1, kind: kind,
+          sn: s.slice(Math.max(0, i - 12), i + q.length + 34)
+        });
+      }
+      /* 散文体：正文取 t */
       (ch.paras || []).forEach(function(p, pi){
-        function hit(txt, kind){
-          if (out.length >= cap || txt == null) return;
-          var s = String(txt), i = s.indexOf(q);
-          if (i < 0) return;
-          out.push({
-            book: bk.id, bookTitle: bk.title || "", chap: ch.id, chapTitle: ch.title || "",
-            seg: pi + 1, kind: kind,
-            sn: s.slice(Math.max(0, i - 12), i + q.length + 34)
-          });
-        }
-        if (typeof p === "string") { hit(p, "文"); return; }
-        hit(p.t, "文"); hit(p.g, "白");
-        (p.v || []).forEach(function(n2){ hit(n2, "校"); });
+        if (typeof p === "string") { hit(pi, p, "文"); return; }
+        hit(pi, p.t, "文"); hit(pi, p.g, "白");
+        (p.v || []).forEach(function(n2){ hit(pi, n2, "校"); });
+      });
+      /* 韵文体（八段锦／百字碑／黄庭经／悟真篇）：正文取 w，与 cp.w 渲染同源 */
+      (ch.couples || []).forEach(function(cp, ci){
+        if (typeof cp === "string") { hit(ci, cp, "文"); return; }
+        hit(ci, cp.w, "文"); hit(ci, cp.g, "白");
+        (cp.v || []).forEach(function(n2){ hit(ci, n2, "校"); });
       });
     });
   }
@@ -957,9 +970,13 @@
   $("#jumpInput").addEventListener("keydown", function(e){
     if (e.key !== "Enter") return;
     e.preventDefault();
-    var n = parseInt(this.value, 10);
-    if (!isNaN(n)) { jumpToSeg(n); closePanels(); }
+    doJump();
   });
+  function doJump(){
+    var n = parseInt($("#jumpInput").value, 10);
+    if (!isNaN(n)) { jumpToSeg(n); closePanels(); }
+  }
+  $("#jumpGo").onclick = doJump;
 
   var segs = $("#segMode").children;
   for (var i=0;i<segs.length;i++){
