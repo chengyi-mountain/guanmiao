@@ -1,5 +1,5 @@
 // 全量总测入口：node chk_all.js
-// 一次跑齐十二道校验，任一失败或账目不一致即以非零退出码退出。
+// 一次跑齐十三道校验，任一失败或账目不一致即以非零退出码退出。
 const { execFileSync } = require('child_process');
 const path = require('path');
 const cwd = __dirname;
@@ -16,6 +16,7 @@ const steps = [
   ['chk_hujian.js', '互见核对全部通过'],
   ['chk_ph.js', '占位符核对与基线一致'],
   ['chk_ref.js', '内经篇名引称全部可对上本站篇名'],
+  ['chk_xj_biao.js', '表体自洽全部通过'],
 ];
 let fail = 0;
 const outs = {};
