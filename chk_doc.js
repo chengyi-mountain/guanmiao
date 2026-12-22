@@ -304,6 +304,38 @@ for (const d of docs) {
 }
 say(hits.length === 0, hits.length ? '旧账数字残留 ' + hits.length + ' 处\n  ' + hits.slice(0, 8).join('\n  ') : '无旧账数字残留');
 
+// 4. 《协纪册级表类目录.md》快照校验（A 口径文档级验收口；不进 data/xieji-mulu.js）
+const cePath = path.join(cwd, '协纪册级表类目录.md');
+if (!fs.existsSync(cePath)) {
+  say(false, '《协纪册级表类目录.md》缺失（A 口径成表验收口不可验）');
+} else {
+  const ce = fs.readFileSync(cePath, 'utf8');
+  const need = ['| 表名 | 轴位 | 能否辨读 |', '不立壳不录格', '抽样级', '表头首行', '不逐页'];
+  const miss = need.filter(k => !ce.includes(k));
+  say(miss.length === 0, miss.length ? '册级目录缺关键表述 ' + miss.length + ' 处：' + miss.join('／') : '册级目录关键表述齐备（三列表头＋限定关键字）');
+
+  const rowsAll = ce.split('\n').filter(l => /^\|/.test(l));
+  const body = rowsAll.filter(l => !/^\|[\s:-]+\|/.test(l) && (l.match(/\|/g) || []).length === 4);
+  let cbad = [];
+  for (const l of body) {
+    const c = l.split('|').slice(1, 4).map(x => x.trim());
+    if (c[0] === '表名') continue;
+    if (!c[0] || !c[1]) cbad.push('列空白：' + l.slice(0, 40));
+    if (!/可辨|未辨/.test(c[2])) cbad.push('能否辨读列无「可辨／未辨」：' + c[0]);
+  }
+  say(cbad.length === 0, cbad.length ? '册级目录三列 ' + cbad.length + ' 处不合：\n  ' + cbad.slice(0, 6).join('\n  ') : '册级目录三列 ' + body.length + ' 行皆齐（表名／轴位／能否辨读）');
+
+  const W = {};
+  new Function('window', fs.readFileSync(path.join(cwd, 'data', 'xieji-biao.js'), 'utf8'))(W);
+  const B = W.__XJ_BIAO || { tables: [] };
+  let cells = 0, filled = 0;
+  for (const t of B.tables) for (const r of (t.rows || [])) for (const v of (r.cells || [])) { cells++; if (v !== '' && v != null) filled++; }
+  const pend = cells - filled;
+  const want = ['294 格', '已录 ' + filled, '待录 ' + pend];
+  const bmiss = want.filter(k => !ce.includes(k));
+  say(bmiss.length === 0, bmiss.length ? '册级目录与表体实数不符：缺「' + bmiss.join('」「') + '」（表体实测 ' + cells + ' 格／录 ' + filled + '／待 ' + pend + '）' : '册级目录数字与表体实测一致（' + cells + ' 格／录 ' + filled + '／待 ' + pend + '）');
+}
+
 console.log('（另核 ' + rows + ' 行底本表、' + grows + ' 行分级表、' + trows + ' 行头十本表、' + irows + ' 行分批索引）');
 console.log(fail ? '文档账目核对未通过（' + fail + ' 项）' : '文档账目核对全部通过');
 process.exit(fail ? 1 : 0);
