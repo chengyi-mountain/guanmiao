@@ -59,9 +59,20 @@ window.__XJ_BIAO = {
       "banxin": "欽定協紀辨方書　卷九",
       "banxin_ye": null,
       "banxin_note": "第 6 页右上存「卷九」；叶码待更清影像回填，不以扫描页号代叶码。",
-      "status": "结构已录·格未录",
-      "rows": null,
-      "note": "本轮只录结构（表名／列名／行轴），格内卦值与干卦对下轮逐格录。"
+      "status": "首列已录·二列待录",
+      "rows": [
+        { "axis": "甲", "cells": ["巽", null, null], "pending": ["陰府太歲", "浮天空亡"] },
+        { "axis": "乙", "cells": ["艮", null, null], "pending": ["陰府太歲", "浮天空亡"] },
+        { "axis": "丙", "cells": ["坤", null, null], "pending": ["陰府太歲", "浮天空亡"] },
+        { "axis": "丁", "cells": ["震", null, null], "pending": ["陰府太歲", "浮天空亡"] },
+        { "axis": "戊", "cells": ["離", null, null], "pending": ["陰府太歲", "浮天空亡"] },
+        { "axis": "己", "cells": ["坎", null, null], "pending": ["陰府太歲", "浮天空亡"] },
+        { "axis": "庚", "cells": ["兌", null, null], "pending": ["陰府太歲", "浮天空亡"] },
+        { "axis": "辛", "cells": ["乾", null, null], "pending": ["陰府太歲", "浮天空亡"] },
+        { "axis": "壬", "cells": ["巽", null, null], "pending": ["陰府太歲", "浮天空亡"] },
+        { "axis": "癸", "cells": ["艮", null, null], "pending": ["陰府太歲", "浮天空亡"] }
+      ],
+      "note": "破敗五鬼十格已录（甲巽／乙艮／丙坤／丁震／戊離／己坎／庚兌／辛乾／壬巽／癸艮）；陰府太歲、浮天空亡两列每格干卦对上下叠排，本扫描两列字簇粘连、配对与先后未能逐格核准，仍待录。"
     },
     {
       "id": "xj9-t3",
@@ -76,9 +87,22 @@ window.__XJ_BIAO = {
       "banxin": "欽定協紀辨方書　卷九",
       "banxin_ye": null,
       "banxin_note": "第 6 页右上存「卷九」；叶码待更清影像回填，不以扫描页号代叶码。",
-      "status": "结构已录·格未录",
-      "rows": null,
-      "note": "本轮只录结构；格内卦值下轮录。"
+      "status": "格已录",
+      "rows": [
+        { "axis": "子", "cells": ["乾", "巽"] },
+        { "axis": "丑", "cells": ["乾", "巽"] },
+        { "axis": "寅", "cells": ["艮", "坤"] },
+        { "axis": "卯", "cells": ["艮", "坤"] },
+        { "axis": "辰", "cells": ["艮", "坤"] },
+        { "axis": "巳", "cells": ["巽", "乾"] },
+        { "axis": "午", "cells": ["巽", "乾"] },
+        { "axis": "未", "cells": ["巽", "乾"] },
+        { "axis": "申", "cells": ["坤", "艮"] },
+        { "axis": "酉", "cells": ["坤", "艮"] },
+        { "axis": "戌", "cells": ["坤", "艮"] },
+        { "axis": "亥", "cells": ["乾", "巽"] }
+      ],
+      "note": "奏書、博士各十二格已录（600dpi 影印逐格核，卦字清晰）。"
     }
   ]
 };
