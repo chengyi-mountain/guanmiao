@@ -15,6 +15,9 @@ const isGan = s => s.length === 1 && GAN.includes(s);
 const isZhi = s => s.length === 1 && ZHI.includes(s);
 const isGua = s => s.length === 1 && GUA.includes(s);
 const isPair = s => s.length === 2 && isGan(s[0]) && isGua(s[1]);
+// 第 5 类：卦对（两字皆八卦名）。只用于 xj9-t2「陰府太歲」列，不核配对、不设常量、不推广。
+const isGuaPair = s => s.length === 2 && isGua(s[0]) && isGua(s[1]);
+const GUA_PAIR_SCOPE = { 'xj9-t2': ['陰府太歲'] };
 // 整理本／简体写法：表名须用影印原字，不得出现
 const SIMP = ['随', '岁', '从', '阴', '贵', '禄', '败', '纳', '变', '顺', '书', '纪', '钦', '协', '论'];
 
@@ -91,7 +94,9 @@ for (const t of B.tables) {
         if (!r.pending.includes(col)) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 空格未申报待录');
       } else {
         filled++;
-        if (!(isGan(v) || isZhi(v) || isGua(v) || isPair(v))) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 格值字类不合：' + v);
+        const scoped = (GUA_PAIR_SCOPE[t.id] || []).indexOf(col) >= 0;
+        if (!(isGan(v) || isZhi(v) || isGua(v) || isPair(v) || (scoped && isGuaPair(v)))) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 格值字类不合：' + v);
+        if (!scoped && isGuaPair(v) && !isPair(v)) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 卦对越界（该字类只许陰府太歲列）：' + v);
         if (r.pending.includes(col)) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 已录却仍列待录');
       }
     });
