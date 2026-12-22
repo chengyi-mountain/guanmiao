@@ -18,6 +18,16 @@ const isPair = s => s.length === 2 && isGan(s[0]) && isGua(s[1]);
 // 整理本／简体写法：表名须用影印原字，不得出现
 const SIMP = ['随', '岁', '从', '阴', '贵', '禄', '败', '纳', '变', '顺', '书', '纪', '钦', '协', '论'];
 
+// 起例自校：五列常量（依立成起例，独立于影印取值，专防「合法支名但不合起例」）
+const RULE = {
+  '歲德': { 甲:'甲', 乙:'庚', 丙:'丙', 丁:'壬', 戊:'戊', 己:'甲', 庚:'庚', 辛:'丙', 壬:'壬', 癸:'戊' },
+  '歲德合': { 甲:'己', 乙:'乙', 丙:'辛', 丁:'丁', 戊:'癸', 己:'己', 庚:'乙', 辛:'辛', 壬:'丁', 癸:'癸' },
+  '歲祿': { 甲:'寅', 乙:'卯', 丙:'巳', 丁:'午', 戊:'巳', 己:'午', 庚:'申', 辛:'酉', 壬:'亥', 癸:'子' },
+  '陽貴': { 甲:'未', 乙:'申', 丙:'酉', 丁:'亥', 戊:'丑', 己:'子', 庚:'丑', 辛:'寅', 壬:'卯', 癸:'巳' },
+  '陰貴': { 甲:'丑', 乙:'子', 丙:'亥', 丁:'酉', 戊:'未', 己:'申', 庚:'未', 辛:'午', 壬:'巳', 癸:'卯' }
+};
+let ruleCols = 0, ruleCells = 0;
+
 let fail = 0;
 const bad = (m) => { console.log('FAIL ' + m); fail++; };
 
@@ -50,6 +60,22 @@ for (const t of B.tables) {
   if ((t.banxin_ye === null || t.banxin_ye === undefined) && !t.banxin_note) bad(t.id + ' 叶码未录而无说明');
   if (typeof t.pdf_page !== 'number') bad(t.id + ' 缺 PDF 页序');
 
+
+  // 起例自校：只核十干行、只核已录格，金神不在常量表内
+  if (t.row_axis === '歲干' && Array.isArray(t.rows)) {
+    t.cols.forEach((col, ci) => {
+      const map = RULE[col];
+      if (!map) return;
+      ruleCols++;
+      for (const r of t.rows) {
+        const v = r.cells ? r.cells[ci] : null;
+        if (v === null || v === '') continue;
+        if (map[r.axis] !== v) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 格值 ' + v + ' 不合起例（应为 ' + map[r.axis] + '）');
+        ruleCells++;
+      }
+    });
+  }
+
   if (!Array.isArray(t.rows)) continue; // 结构已录、格未录的表
 
   if (t.rows.length !== t.row_labels.length) bad(t.id + ' 行数 ' + t.rows.length + ' 不等于轴位 ' + t.row_labels.length);
@@ -73,5 +99,6 @@ for (const t of B.tables) {
 }
 
 if (fail) { console.log('表体自洽未通过（' + fail + ' 项）'); process.exit(1); }
+console.log('起例自校 ' + ruleCols + ' 列 ' + ruleCells + ' 格');
 console.log('表体自洽 ' + tbls + ' 表 ' + cells + ' 格（已录 ' + filled + '／待录 ' + pend + '）');
 console.log('表体自洽全部通过');
