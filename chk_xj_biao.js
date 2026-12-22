@@ -20,10 +20,8 @@ const isGuaPair = s => s.length === 2 && isGua(s[0]) && isGua(s[1]);
 
 // 卦对白名单：列级、凭 600dpi 实读申报；不按表类／册自动推广。
 // R183 曾扩至 m4a／m4b，R185 经 600dpi 逐格复核撤销：p7 格值为**单卦**（走既有 isGua），非两卦重出。
-const isZhiPair = s => s.length === 2 && isZhi(s[0]) && isZhi(s[1]);
-// 第 6 类「支对」白名单（R187）：判据「字数＝2 且两字皆十二支名、不核配对」，与卦对同构、只换字表。
-// 列级、凭 600dpi 实读申报；不按表类／册自动推广。
-const ZHI_PAIR_SCOPE = { 'xj9-m4b': ['喪門','太陰','官符','枝德','歲破','龍德','白虎','福德'] };
+// 〔留档〕R187 曾立第 6 类「支对」（isZhiPair 与 ZHI_PAIR_SCOPE 挂 m4b 八柱）；R188 经 600dpi 逐列复核证
+// m4b 八柱格值皆为**单支**（每格一字），「支对」无表可挂，按「白名单不得空挂」撤销整类，原文留档。
 const GUA_PAIR_SCOPE = {
   'xj9-t2': ['陰府太歲']
   // 〔留档〕R183 曾列 m4a 七列／m4b 十二列；R185 撤销，理由见 R185。
@@ -105,10 +103,8 @@ for (const t of B.tables) {
       } else {
         filled++;
         const scoped = (GUA_PAIR_SCOPE[t.id] || []).indexOf(col) >= 0;
-        const zscoped = (ZHI_PAIR_SCOPE[t.id] || []).indexOf(col) >= 0;
-        if (!(isGan(v) || isZhi(v) || isGua(v) || isPair(v) || (scoped && isGuaPair(v)) || (zscoped && isZhiPair(v)))) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 格值字类不合：' + v);
+        if (!(isGan(v) || isZhi(v) || isGua(v) || isPair(v) || (scoped && isGuaPair(v)))) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 格值字类不合：' + v);
         if (!scoped && isGuaPair(v)) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 卦对越界（该字类只许白名单列：陰府太歲）：' + v);
-        if (!zscoped && isZhiPair(v)) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 支对越界（该字类只许白名单列：m4b 八列）：' + v);
         if (r.pending.includes(col)) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 已录却仍列待录');
       }
     });
