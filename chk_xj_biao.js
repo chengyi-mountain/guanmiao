@@ -17,12 +17,11 @@ const isGua = s => s.length === 1 && GUA.includes(s);
 const isPair = s => s.length === 2 && isGan(s[0]) && isGua(s[1]);
 // 第 5 类：卦对（两字皆八卦名）。只用于 xj9-t2「陰府太歲」列，不核配对、不设常量、不推广。
 const isGuaPair = s => s.length === 2 && isGua(s[0]) && isGua(s[1]);
-// 卦对白名单：列级、凭 300dpi 实读申报；不按表类／册自动推广（R183）。
+// 卦对白名单：列级、凭 600dpi 实读申报；不按表类／册自动推广。
+// R183 曾扩至 m4a／m4b，R185 经 600dpi 逐格复核撤销：p7 格值为**单卦**（走既有 isGua），非两卦重出。
 const GUA_PAIR_SCOPE = {
-  'xj9-t2': ['陰府太歲'],
-  // 卷九 p7／p8「年神隨歲支順行者」两壳 15 列，实读格值为两卦重出（坤坤／乾乾／艮艮／巽巽…）
-  'xj9-m4a': ['力士','蠶室','蠶官','蠶命','大將軍','太歲','太陽'],
-  'xj9-m4b': ['喪門','太陰','官符','畜官','枝德','死符','小耗','歲破','大耗','龍德','白虎','福德']
+  'xj9-t2': ['陰府太歲']
+  // 〔留档〕R183 曾列 m4a 七列／m4b 十二列；R185 撤销，理由见 R185。
 };
 // 整理本／简体写法：表名须用影印原字，不得出现
 const SIMP = ['随', '岁', '从', '阴', '贵', '禄', '败', '纳', '变', '顺', '书', '纪', '钦', '协', '论'];
@@ -102,7 +101,7 @@ for (const t of B.tables) {
         filled++;
         const scoped = (GUA_PAIR_SCOPE[t.id] || []).indexOf(col) >= 0;
         if (!(isGan(v) || isZhi(v) || isGua(v) || isPair(v) || (scoped && isGuaPair(v)))) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 格值字类不合：' + v);
-        if (!scoped && isGuaPair(v) && !isPair(v)) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 卦对越界（该字类只许白名单列：陰府太歲／隨歲支順行者两壳）：' + v);
+        if (!scoped && isGuaPair(v) && !isPair(v)) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 卦对越界（该字类只许白名单列：陰府太歲）：' + v);
         if (r.pending.includes(col)) bad(t.id + ' 行 ' + r.axis + ' 列 ' + col + ' 已录却仍列待录');
       }
     });
