@@ -103,6 +103,43 @@ for (const t of B.tables) {
   });
 }
 
+
+// —— 目录对账（R182）：目录五表 294 格三态与表体数据互核 ——
+// 规则：①「錄」态须有对应 data_id 且格数与目录一致；②「未錄」态不得悄悄落格；
+//       ③目录总数 −（表体已录＋待录）＝未录数，只许相等，不许缺额；④三态与「待录」分开，不成因混写。
+(function(){
+  let M;
+  try {
+    const MW = {};
+    new Function('window', fs.readFileSync(path.join(__dirname, 'data', 'xieji-mulu.js'), 'utf8'))(MW);
+    M = MW.__XJ_MULU;
+  } catch (e) { console.log('目录对账：未找到 data/xieji-mulu.js，跳过（不判失败）'); return; }
+  const byId = {};
+  (B.tables || []).forEach(t => { byId[t.id] = t; });
+  let dirCells = 0, mLu = 0, mDai = 0, mWei = 0, dataCells = 0;
+  (M.tables || []).forEach(m => {
+    dirCells += m.cells;
+    if (m.state === '未錄') {
+      mWei += m.cells;
+      const d = m.data_id && byId[m.data_id];
+      if (d && Array.isArray(d.rows)) {
+        const anyFilled = d.rows.some(r => (r.cells || []).some(v => v !== null && v !== ''));
+        if (anyFilled) bad(m.id + ' 目录记为未錄，但表体已落格：未录表落格须先改目录状态并申报');
+      }
+      return;
+    }
+    const d = byId[m.data_id];
+    if (!d) { bad(m.id + ' 目录记「' + m.state + '」却无对应表体 ' + m.data_id); return; }
+    const cells = (d.rows || []).reduce((a, r) => a + (r.cells ? r.cells.length : 0), 0);
+    if (cells !== m.cells) bad(m.id + ' 目录格数 ' + m.cells + ' 与表体 ' + d.id + ' 实格 ' + cells + ' 不合');
+    const pd = m.pending || 0;
+    if (m.state === '錄') { mLu += m.cells - pd; mDai += pd; } else if (m.state === '待錄') mDai += m.cells;
+  });
+  (B.tables || []).forEach(t => { dataCells += (t.rows || []).reduce((a, r) => a + (r.cells ? r.cells.length : 0), 0); });
+  if (dirCells - dataCells !== mWei) bad('目录总数 ' + dirCells + ' − 表体已建 ' + dataCells + ' ≠ 未录 ' + mWei + '（差数以未录申报，不得混入待录）');
+  console.log('目录对账 ' + (M.tables || []).length + ' 壳 ' + dirCells + ' 格（錄 ' + mLu + '／待錄 ' + mDai + '／未錄 ' + mWei + '）');
+})();
+
 if (fail) { console.log('表体自洽未通过（' + fail + ' 项）'); process.exit(1); }
 console.log('起例自校 ' + ruleCols + ' 列 ' + ruleCells + ' 格');
 console.log('表体自洽 ' + tbls + ' 表 ' + cells + ' 格（已录 ' + filled + '／待录 ' + pend + '）');
